@@ -47,11 +47,9 @@ The actively developed line: one pooled file per year and form type, the **full 
 ::: {.g-col-12 .g-col-md-6}
 ### Classic NCCS format [&darr;](#section-classic)
 
-The five scope-file products (501c3 vs. other 501c &times; PC/PZ, plus PF) with the schema published research has used since 1989. Reference vintages retained permanently; new years generated from the harmonized panel ([ADR 0043](https://github.com/UrbanInstitute/nccs-contracts/blob/main/decisions/0043-legacy-format-compatibility-views.md)).
+The five scope-file products (501c3 vs. other 501c &times; PC/PZ, plus PF) with the schema published research has used since 1989. These files cover 1989 to 2023 and are not updated after 2023. For later years, use the harmonized panel. NCCS corrected these files on 2026-12-07: read the [correction note](#classic-correction) before you use an earlier download.
 
 **Best for:** established codebases, replication, comparability with published work.
-
-*Classic-format updates for the current cycle are expected by September 2026.*
 :::
 
 ::::
@@ -64,13 +62,13 @@ The harmonized panel is published in three tiers. Most analysts should default t
 |:---|:---|:---|:---|
 | **Merged panel** &mdash; [jump &darr;](#section-merged) | 1987&ndash;2024 | `990combined`, `990pf` | **Default for most analysts.** One row per `(ein, tax_period)` across the full historical record. SOI takes precedence on overlap years. |
 | **SOI-current** &mdash; [jump &darr;](#section-soi) | 2012&ndash;2024 | `990`, `990ez`, `990combined`, `990pf` | When you need the long-form 990 or 990-EZ standalone variable sets, or every filing including amendments (use the `is_amendment` flag). |
-| **Legacy** &mdash; [jump &darr;](#section-legacy) | 1987&ndash;2011 | `990combined`, `990pf` | Pre-SOI-era filings, harmonized from the historical NCCS CORE files. Includes all rows from the source files without dedup. |
+| **Legacy** &mdash; [jump &darr;](#section-legacy) | 1987&ndash;2011 | `990combined`, `990pf` | Pre-SOI-era filings, harmonized from the historical NCCS CORE files. One row per return (one EIN and one period end) since the correction of 2026-12-07. |
 
 ::: {.callout-warning title="Merged-panel dedup caveat"}
-The merged panel is deliberately **one row per `(ein, tax_period)`**, keeping the first occurrence on each side with SOI-current taking precedence over legacy. It is **not** a complete revision history. Analysts who need every original filing plus amendments should use:
+The merged panel is deliberately **one row per `(ein, tax_period)`**, keeping the first occurrence on each side with SOI-current taking precedence over legacy. It is **not** a complete revision history.
 
-- **SOI-current** &mdash; carries the `is_amendment` flag; filter `is_amendment == FALSE` for originals only.
-- **Legacy** &mdash; raw harmonized legacy with no dedup, includes every row from the source files.
+- **Tax years 2012 onward:** if you need every original filing plus amendments, use **SOI-current**. It carries the `is_amendment` flag; filter `is_amendment == FALSE` for originals only.
+- **Tax years 1987 to 2011:** the **Legacy** files also hold one row per return since 2026-12-07. The files published before that date repeated some returns. They are kept unchanged in `s3://nccsdata/processed_legacy/core/_superseded-2026-11/`.
 
 See [legacy harmonization &amp; merge semantics](https://urbaninstitute.github.io/nccs-data-core/09-legacy-harmonization.html) in the pipeline guide for SOI-precedence rules and the disagreement audit.
 :::
@@ -208,7 +206,11 @@ s3://nccsdata/processed/core/{YYYY}/{form_type}/
 
 ## Legacy Panel (1987&ndash;2011) {#section-legacy}
 
-Pre-SOI-era filings harmonized from the historical NCCS CORE bucket. No dedup is applied; every row from the source legacy files is preserved. Use this when you need the full pre-2012 record including duplicates.
+Pre-SOI-era filings harmonized from the historical NCCS CORE bucket. Each return (one EIN and one period end) has one row. Each yearly NCCS file carried some returns forward from the year before, so the same return can appear in more than one source file. These files keep the copy from the newest source file. Where that copy has a blank value and an older copy has the value, these files hold the value. The column `source_file_year` gives the year of the NCCS file a row came from.
+
+::: {.callout-note title="Corrected on 2026-12-07"}
+If you count returns or sum amounts for 1987 to 2011 from a download made before 2026-12-07, download the files again and rerun. The [data changelog](https://nccs.urban.org/nccs/changelog/) says what changed and where the earlier files are.
+:::
 
 ### 990 Combined &mdash; legacy {#section-legacy-990combined}
 
@@ -254,11 +256,20 @@ s3://nccsdata/processed_legacy/core/{YYYY}/{form_type}/
 
 The scope-file layout that decades of published nonprofit research were built on. Each year's filers split along two axes &mdash; **tax-exempt class** (501c3 charities vs. all other 501c types) and **form scope** (PC = full 990 only, PZ = 990 + 990EZ) &mdash; producing five familiar products with a schema that has been stable since 1989.
 
-This line is maintained as a first-class offering alongside the harmonized panel: the reference vintages below are retained permanently for replication, and new tax years in this layout are generated automatically from the harmonized panel going forward ([ADR 0043](https://github.com/UrbanInstitute/nccs-contracts/blob/main/decisions/0043-legacy-format-compatibility-views.md)), so classic-format code keeps working while quietly inheriting the harmonization fixes. Note the values in newly generated years are the harmonized, quality-gated values under classic column names &mdash; format-compatible with your code, not byte-identical with pre-2026 downloads.
+These files cover 1989 to 2023. NCCS keeps them so that code written for this layout keeps working, and does not add years after 2023. For later years, and for later corrections, use the [harmonized panel](#section-merged).
 
-**Shared dictionaries** (PC/PZ variants share a single dictionary; PF has its own):
+::: {.callout-warning title="Corrected on 2026-12-07: download again" #classic-correction}
+If you downloaded a charity or nonprofit file (file names ending in `-V1`) between April 2025 and 2026-12-07, download it again. Dollar amounts in the earlier files can be wrong. The [data changelog](https://nccs.urban.org/nccs/changelog/) says what changed, what the corrected files do not hold, and where the earlier files are.
+:::
 
-- [PC/PZ data dictionary](https://nccsdata.s3.amazonaws.com/harmonized/core/CORE-HRMN_dd.csv)
+**Dictionaries.** Each of the four charity and nonprofit file groups has its own dictionary, which gives the years each column covers. One table gives the harmonized panel name for each classic column name.
+
+- [Charities, Form 990 only (PC)](https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501c3-pc/dd/DD-CORE-501C3-CHARITIES-PC-HRMN-V1.csv)
+- [Charities, Form 990 or 990-EZ (PZ)](https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501c3-pz/dd/DD-CORE-501C3-CHARITIES-PZ-HRMN-V1.csv)
+- [Other nonprofits, Form 990 only (PC)](https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501ce-pc/dd/DD-CORE-501CE-NONPROFIT-PC-HRMN-V1.csv)
+- [Other nonprofits, Form 990 or 990-EZ (PZ)](https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501ce-pz/dd/DD-CORE-501CE-NONPROFIT-PZ-HRMN-V1.csv)
+- [Classic column name to harmonized panel column name](https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/dd/HARMONIZED-COLUMN-MAP.csv)
+- [Earlier shared PC/PZ dictionary](https://nccsdata.s3.amazonaws.com/harmonized/core/CORE-HRMN_dd.csv) (unchanged)
 - [PF data dictionary](https://nccsdata.s3.amazonaws.com/harmonized/core/501c3-pf/dd/DD-PF-HRMN-V0.csv)
 
 ```{r}
