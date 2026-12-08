@@ -8,6 +8,20 @@ activeLink: /datasets/
 
 This page records changes to the data sets NCCS publishes, newest first. Each entry summarizes a release note in the [nccs-contracts governance record](https://github.com/UrbanInstitute/nccs-contracts/tree/main/governance/release-notes), which is the authoritative source. Architecture decision records (ADRs) linked below give the full reasoning.
 
+## 2026-12-07: CORE files for 1987 to 2011 and the harmonized CORE files corrected
+
+**Data sets:** pre-2012 CORE (`processed_legacy/core/`, tax years 1987 to 2011), merged panel for tax years 1987 to 2011 (`processed_merged/core/`), and the harmonized CORE files in the classic NCCS format (`harmonized/core/`, 1989 to 2023).
+
+**What changed:** in the pre-2012 CORE, each return (one EIN and one period end) now has one row; the files published before 2026-11-24 repeated some returns. In the pre-2012 CORE and the merged panel, blank values are filled where an older copy of the return holds the value. Period ends in the 1999 file are rebuilt, which adds 169,854 returns that were missing. In the harmonized `-V1` files published from April 2025, many dollar amounts had been replaced by a meaningless number close to zero. Those files are replaced at the same paths with checked values under the same column names, with five columns added at the end and a parquet copy beside each yearly CSV file. The corrected harmonized files do not hold everything the earlier ones did: 16,298 returns for tax years 2010 and 2011 are absent, and some columns are blank for forms or years where the CORE has no source. The release note lists these in full.
+
+**What to do:** if you downloaded harmonized `-V1` files between April 2025 and 2026-12-07, download them again. If you count returns or sum amounts from the pre-2012 CORE or the merged panel for 1987 to 2011, download again and rerun. Every earlier file is kept, unchanged, in a `_superseded` folder beside the corrected ones. The harmonized files stop at 2023 and are not updated; for later years use the current CORE.
+
+**Version:** published 2026-12-07 from code version `cf84adb` of `nccs-data-core`.
+
+**Attribution:** Released by: Thiyaghessan Poongundranar. Pipeline author: Thiyaghessan Poongundranar. Other credit: an outside user reported the damaged dollar amounts through the website contact form.
+
+**Source:** release note [core-corrections-2026-12](https://github.com/UrbanInstitute/nccs-contracts/blob/main/governance/release-notes/core-corrections-2026-12.md). Reasoning: [ADR 0056](https://github.com/UrbanInstitute/nccs-contracts/blob/main/decisions/0056-harmonized-format-compatibility-files.md) and [ADR 0057](https://github.com/UrbanInstitute/nccs-contracts/blob/main/decisions/0057-one-row-per-return-in-pre-2012-core.md).
+
 ## 2026-09-15: NTEE-V2 code correction (Unified BMF and related files)
 
 **Data sets:** Unified BMF (plain and geocoded), per-state marts, NTEE-resolved crosswalk, and every per-month and legacy processed BMF file.
