@@ -92,7 +92,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="classic-nccs-format" class="level3 g-col-12 g-col-md-6">
 <h3 data-anchor-id="classic-nccs-format">Classic NCCS format <a href="#section-classic">↓</a></h3>
-<p>The five scope-file products (501c3 vs.&nbsp;other 501c × PC/PZ, plus PF) with the schema published research has used since 1989. These files cover 1989 to 2023 and are not updated after 2023. For later years, use the harmonized panel. NCCS corrected these files on 2026-12-07: read the <a href="#classic-correction">correction note</a> before you use an earlier download.</p>
+<p>The five scope-file products (501c3 vs.&nbsp;other 501c × PC/PZ, plus PF) with the schema published research has used since 1989. These files stop at 2023 and receive no later years; the first year differs by file group (<a href="#section-classic">see below</a>). For later years, use the harmonized panel. NCCS corrected the charity and nonprofit files on 2026-12-07: read the <a href="#classic-correction">correction note</a> before you use an earlier download. The private foundation files did not change.</p>
 <p><strong>Best for:</strong> established codebases, replication, comparability with published work.</p>
 </section>
 </div>
@@ -126,7 +126,7 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;"><strong>Legacy</strong> — <a href="#section-legacy">jump ↓</a></td>
 <td style="text-align: left;">1987–2011</td>
 <td style="text-align: left;"><code>990combined</code>, <code>990pf</code></td>
-<td style="text-align: left;">Pre-SOI-era filings, harmonized from the historical NCCS CORE files. One row per return (one EIN and one period end) since the correction of 2026-12-07.</td>
+<td style="text-align: left;">Pre-SOI-era filings, harmonized from the historical NCCS CORE files. One row per return (one EIN and one period end) since 2026-11-24.</td>
 </tr>
 </tbody>
 </table>
@@ -143,7 +143,7 @@ ul.task-list li input[type="checkbox"] {
 <p>The merged panel is deliberately <strong>one row per <code>(ein, tax_period)</code></strong>, keeping the first occurrence on each side with SOI-current taking precedence over legacy. It is <strong>not</strong> a complete revision history.</p>
 <ul>
 <li><strong>Tax years 2012 onward:</strong> if you need every original filing plus amendments, use <strong>SOI-current</strong>. It carries the <code>is_amendment</code> flag; filter <code>is_amendment == FALSE</code> for originals only.</li>
-<li><strong>Tax years 1987 to 2011:</strong> the <strong>Legacy</strong> files also hold one row per return since 2026-12-07. The files published before that date repeated some returns. They are kept unchanged in <code>s3://nccsdata/processed_legacy/core/_superseded-2026-11/</code>.</li>
+<li><strong>Tax years 1987 to 2011:</strong> the <strong>Legacy</strong> files also hold one row per return, since 2026-11-24. The <a href="#section-legacy">Legacy section</a> says where the two earlier versions are kept.</li>
 </ul>
 <p>See <a href="https://urbaninstitute.github.io/nccs-data-core/09-legacy-harmonization.html">legacy harmonization &amp; merge semantics</a> in the pipeline guide for SOI-precedence rules and the disagreement audit.</p>
 </div>
@@ -1555,9 +1555,36 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>If you count returns or sum amounts for 1987 to 2011 from a download made before 2026-12-07, download the files again and rerun. The <a href="https://nccs.urban.org/nccs/changelog/">data changelog</a> says what changed and where the earlier files are.</p>
+<p>If you count returns or sum amounts for 1987 to 2011 from a download made before 2026-12-07, download the files again and rerun. The <a href="https://nccs.urban.org/nccs/changelog/">data changelog</a> says what changed.</p>
 </div>
 </div>
+<p><strong>Earlier versions.</strong> NCCS keeps each earlier version unchanged, under <code>s3://nccsdata/</code>:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Folder</th>
+<th style="text-align: left;">What it holds</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>processed_legacy/core/_superseded-2026-11/</code></td>
+<td style="text-align: left;">The Legacy files published before 2026-11-24. They repeat some returns.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>processed_legacy/core/_superseded-2026-12/</code></td>
+<td style="text-align: left;">The Legacy files published from 2026-11-24 to 2026-12-07. One row per return, with some values blank that the current files hold.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>processed_merged/core/_superseded-2026-11/</code></td>
+<td style="text-align: left;">The merged panel files for 1987 to 2011 published before 2026-12-07. One row per return. They lack returns that the current files hold, most of them for tax year 1999.</td>
+</tr>
+</tbody>
+</table>
 <section id="section-legacy-990combined" class="level3">
 <h3 data-anchor-id="section-legacy-990combined">990 Combined — legacy</h3>
 <div class="cell">
@@ -2074,7 +2101,34 @@ ul.task-list li input[type="checkbox"] {
 <section id="section-classic" class="level2">
 <h2 data-anchor-id="section-classic">Classic NCCS format</h2>
 <p>The scope-file layout that decades of published nonprofit research were built on. Each year’s filers split along two axes — <strong>tax-exempt class</strong> (501c3 charities vs.&nbsp;all other 501c types) and <strong>form scope</strong> (PC = full 990 only, PZ = 990 + 990EZ) — producing five familiar products with a schema that has been stable since 1989.</p>
-<p>These files cover 1989 to 2023. NCCS keeps them so that code written for this layout keeps working, and does not add years after 2023. For later years, and for later corrections, use the <a href="#section-merged">harmonized panel</a>.</p>
+<p>NCCS keeps these files so that code written for this layout keeps working, and does not add years after 2023. The years covered differ by file group:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">File group</th>
+<th style="text-align: left;">Years</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">PC (Form 990 only), charities and other nonprofits</td>
+<td style="text-align: left;">2012 to 2023</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">PZ (Form 990 and 990-EZ), charities and other nonprofits</td>
+<td style="text-align: left;">1989 to 2023</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">PF (private foundations)</td>
+<td style="text-align: left;">1987 to 2023</td>
+</tr>
+</tbody>
+</table>
+<p>For later years, and for later corrections, use the <a href="#section-merged">harmonized panel</a>.</p>
 <div id="classic-correction" class="callout callout-style-default callout-warning callout-titled" title="Corrected on 2026-12-07: download again">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -2085,7 +2139,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>If you downloaded a charity or nonprofit file (file names ending in <code>-V1</code>) between April 2025 and 2026-12-07, download it again. Dollar amounts in the earlier files can be wrong. The <a href="https://nccs.urban.org/nccs/changelog/">data changelog</a> says what changed, what the corrected files do not hold, and where the earlier files are.</p>
+<p>If you downloaded a charity or nonprofit file (file names ending in <code>-V1</code>) between April 2025 and 2026-12-07, download it again. Dollar amounts in the earlier files can be wrong. The private foundation files did not change. The <a href="https://nccs.urban.org/nccs/changelog/">data changelog</a> says what changed, what the corrected files do not hold, and where the earlier files are.</p>
 </div>
 </div>
 <p><strong>Dictionaries.</strong> Each of the four charity and nonprofit file groups has its own dictionary, which gives the years each column covers. One table gives the harmonized panel name for each classic column name.</p>
