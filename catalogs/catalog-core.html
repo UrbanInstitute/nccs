@@ -92,9 +92,8 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="classic-nccs-format" class="level3 g-col-12 g-col-md-6">
 <h3 data-anchor-id="classic-nccs-format">Classic NCCS format <a href="#section-classic">↓</a></h3>
-<p>The five scope-file products (501c3 vs.&nbsp;other 501c × PC/PZ, plus PF) with the schema published research has used since 1989. Reference vintages retained permanently; new years generated from the harmonized panel (<a href="https://github.com/UrbanInstitute/nccs-contracts/blob/main/decisions/0043-legacy-format-compatibility-views.md">ADR 0043</a>).</p>
+<p>The five scope-file products (501c3 vs.&nbsp;other 501c × PC/PZ, plus PF) with the schema published research has used since 1989. These files stop at 2023 and receive no later years; the first year differs by file group (<a href="#section-classic">see below</a>). For later years, use the harmonized panel. NCCS corrected the charity and nonprofit files on 2026-12-07: read the <a href="#classic-correction">correction note</a> before you use an earlier download. The private foundation files did not change.</p>
 <p><strong>Best for:</strong> established codebases, replication, comparability with published work.</p>
-<p><em>Classic-format updates for the current cycle are expected by September 2026.</em></p>
 </section>
 </div>
 </section>
@@ -127,7 +126,7 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;"><strong>Legacy</strong> — <a href="#section-legacy">jump ↓</a></td>
 <td style="text-align: left;">1987–2011</td>
 <td style="text-align: left;"><code>990combined</code>, <code>990pf</code></td>
-<td style="text-align: left;">Pre-SOI-era filings, harmonized from the historical NCCS CORE files. Includes all rows from the source files without dedup.</td>
+<td style="text-align: left;">Pre-SOI-era filings, harmonized from the historical NCCS CORE files. One row per return (one EIN and one period end) since 2026-11-24.</td>
 </tr>
 </tbody>
 </table>
@@ -141,10 +140,10 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>The merged panel is deliberately <strong>one row per <code>(ein, tax_period)</code></strong>, keeping the first occurrence on each side with SOI-current taking precedence over legacy. It is <strong>not</strong> a complete revision history. Analysts who need every original filing plus amendments should use:</p>
+<p>The merged panel is deliberately <strong>one row per <code>(ein, tax_period)</code></strong>, keeping the first occurrence on each side with SOI-current taking precedence over legacy. It is <strong>not</strong> a complete revision history.</p>
 <ul>
-<li><strong>SOI-current</strong> — carries the <code>is_amendment</code> flag; filter <code>is_amendment == FALSE</code> for originals only.</li>
-<li><strong>Legacy</strong> — raw harmonized legacy with no dedup, includes every row from the source files.</li>
+<li><strong>Tax years 2012 onward:</strong> if you need every original filing plus amendments, use <strong>SOI-current</strong>. It carries the <code>is_amendment</code> flag; filter <code>is_amendment == FALSE</code> for originals only.</li>
+<li><strong>Tax years 1987 to 2011:</strong> the <strong>Legacy</strong> files also hold one row per return, since 2026-11-24. The <a href="#section-legacy">Legacy section</a> says where the two earlier versions are kept.</li>
 </ul>
 <p>See <a href="https://urbaninstitute.github.io/nccs-data-core/09-legacy-harmonization.html">legacy harmonization &amp; merge semantics</a> in the pipeline guide for SOI-precedence rules and the disagreement audit.</p>
 </div>
@@ -181,35 +180,35 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2024/990combined/core_2024_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2024/990combined/core_2024_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2024/990combined/core_2024_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2024/990combined/core_2024_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/merged/2024/990combined/core_2024_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">17.2 mb</td>
+<td style="text-align: right;">18.8 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2023</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2023/990combined/core_2023_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2023/990combined/core_2023_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2023/990combined/core_2023_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2023/990combined/core_2023_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/merged/2023/990combined/core_2023_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">120.9 mb</td>
+<td style="text-align: right;">131.5 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2022</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2022/990combined/core_2022_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2022/990combined/core_2022_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2022/990combined/core_2022_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2022/990combined/core_2022_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/merged/2022/990combined/core_2022_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">123.2 mb</td>
+<td style="text-align: right;">134 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2021</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2021/990combined/core_2021_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2021/990combined/core_2021_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2021/990combined/core_2021_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2021/990combined/core_2021_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/merged/2021/990combined/core_2021_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">119.8 mb</td>
+<td style="text-align: right;">130.3 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2020</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2020/990combined/core_2020_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2020/990combined/core_2020_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2020/990combined/core_2020_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2020/990combined/core_2020_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/merged/2020/990combined/core_2020_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">122.4 mb</td>
+<td style="text-align: right;">133 mb</td>
 </tr>
 </tbody>
 </table>
@@ -237,266 +236,266 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2024/990combined/core_2024_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2024/990combined/core_2024_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2024/990combined/core_2024_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2024/990combined/core_2024_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/merged/2024/990combined/core_2024_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">17.2 mb</td>
+<td style="text-align: right;">18.8 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2023</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2023/990combined/core_2023_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2023/990combined/core_2023_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2023/990combined/core_2023_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2023/990combined/core_2023_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/merged/2023/990combined/core_2023_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">120.9 mb</td>
+<td style="text-align: right;">131.5 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2022</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2022/990combined/core_2022_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2022/990combined/core_2022_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2022/990combined/core_2022_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2022/990combined/core_2022_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/merged/2022/990combined/core_2022_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">123.2 mb</td>
+<td style="text-align: right;">134 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2021</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2021/990combined/core_2021_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2021/990combined/core_2021_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2021/990combined/core_2021_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2021/990combined/core_2021_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/merged/2021/990combined/core_2021_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">119.8 mb</td>
+<td style="text-align: right;">130.3 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2020</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2020/990combined/core_2020_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2020/990combined/core_2020_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2020/990combined/core_2020_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2020/990combined/core_2020_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/merged/2020/990combined/core_2020_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">122.4 mb</td>
+<td style="text-align: right;">133 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2019</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2019/990combined/core_2019_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2019/990combined/core_2019_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2019/990combined/core_2019_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2019/990combined/core_2019_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/merged/2019/990combined/core_2019_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">123.9 mb</td>
+<td style="text-align: right;">134.7 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2018</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2018/990combined/core_2018_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2018/990combined/core_2018_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2018/990combined/core_2018_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2018/990combined/core_2018_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/merged/2018/990combined/core_2018_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">123.7 mb</td>
+<td style="text-align: right;">134.5 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2017</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2017/990combined/core_2017_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2017/990combined/core_2017_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2017/990combined/core_2017_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2017/990combined/core_2017_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/merged/2017/990combined/core_2017_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">123 mb</td>
+<td style="text-align: right;">133.8 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2016</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2016/990combined/core_2016_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2016/990combined/core_2016_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2016/990combined/core_2016_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2016/990combined/core_2016_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/merged/2016/990combined/core_2016_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">122.4 mb</td>
+<td style="text-align: right;">133.1 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2015</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2015/990combined/core_2015_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2015/990combined/core_2015_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2015/990combined/core_2015_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2015/990combined/core_2015_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/merged/2015/990combined/core_2015_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">121.9 mb</td>
+<td style="text-align: right;">132.6 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2014</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2014/990combined/core_2014_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2014/990combined/core_2014_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2014/990combined/core_2014_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2014/990combined/core_2014_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/merged/2014/990combined/core_2014_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">120.1 mb</td>
+<td style="text-align: right;">130.6 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2013</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2013/990combined/core_2013_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2013/990combined/core_2013_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2013/990combined/core_2013_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2013/990combined/core_2013_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/merged/2013/990combined/core_2013_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">117.8 mb</td>
+<td style="text-align: right;">128.4 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2012</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2012/990combined/core_2012_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2012/990combined/core_2012_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2012/990combined/core_2012_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2012/990combined/core_2012_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/merged/2012/990combined/core_2012_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">112.8 mb</td>
+<td style="text-align: right;">122.9 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2011</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2011/990combined/core_2011_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2011/990combined/core_2011_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2011/990combined/core_2011_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2011/990combined/core_2011_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/merged/2011/990combined/core_2011_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">138.8 mb</td>
+<td style="text-align: right;">153.6 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2010</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2010/990combined/core_2010_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2010/990combined/core_2010_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2010/990combined/core_2010_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2010/990combined/core_2010_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/merged/2010/990combined/core_2010_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">143.7 mb</td>
+<td style="text-align: right;">158.4 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2009</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2009/990combined/core_2009_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2009/990combined/core_2009_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2009/990combined/core_2009_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2009/990combined/core_2009_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/merged/2009/990combined/core_2009_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">142.8 mb</td>
+<td style="text-align: right;">158.1 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2008</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2008/990combined/core_2008_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2008/990combined/core_2008_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2008/990combined/core_2008_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2008/990combined/core_2008_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/merged/2008/990combined/core_2008_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">142.9 mb</td>
+<td style="text-align: right;">157.9 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2007</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2007/990combined/core_2007_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2007/990combined/core_2007_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2007/990combined/core_2007_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2007/990combined/core_2007_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/merged/2007/990combined/core_2007_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">145.7 mb</td>
+<td style="text-align: right;">160.2 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2006</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2006/990combined/core_2006_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2006/990combined/core_2006_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2006/990combined/core_2006_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2006/990combined/core_2006_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/merged/2006/990combined/core_2006_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">140.5 mb</td>
+<td style="text-align: right;">154.3 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2005</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2005/990combined/core_2005_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2005/990combined/core_2005_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2005/990combined/core_2005_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2005/990combined/core_2005_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/merged/2005/990combined/core_2005_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">137 mb</td>
+<td style="text-align: right;">150.3 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2004</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2004/990combined/core_2004_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2004/990combined/core_2004_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2004/990combined/core_2004_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2004/990combined/core_2004_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/merged/2004/990combined/core_2004_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">133.3 mb</td>
+<td style="text-align: right;">146.3 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2003</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2003/990combined/core_2003_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2003/990combined/core_2003_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2003/990combined/core_2003_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2003/990combined/core_2003_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/merged/2003/990combined/core_2003_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">129.4 mb</td>
+<td style="text-align: right;">142 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2002</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2002/990combined/core_2002_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2002/990combined/core_2002_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2002/990combined/core_2002_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2002/990combined/core_2002_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/merged/2002/990combined/core_2002_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">122 mb</td>
+<td style="text-align: right;">133.9 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2001</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2001/990combined/core_2001_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2001/990combined/core_2001_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2001/990combined/core_2001_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2001/990combined/core_2001_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/merged/2001/990combined/core_2001_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">119.9 mb</td>
+<td style="text-align: right;">131.6 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2000</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2000/990combined/core_2000_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2000/990combined/core_2000_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2000/990combined/core_2000_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2000/990combined/core_2000_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/merged/2000/990combined/core_2000_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">110.9 mb</td>
+<td style="text-align: right;">126.9 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">1999</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1999/990combined/core_1999_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1999/990combined/core_1999_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1999/990combined/core_1999_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1999/990combined/core_1999_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/merged/1999/990combined/core_1999_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">65.9 mb</td>
+<td style="text-align: right;">127 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">1998</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1998/990combined/core_1998_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1998/990combined/core_1998_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1998/990combined/core_1998_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1998/990combined/core_1998_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/merged/1998/990combined/core_1998_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">109.8 mb</td>
+<td style="text-align: right;">119.5 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">1997</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1997/990combined/core_1997_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1997/990combined/core_1997_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1997/990combined/core_1997_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1997/990combined/core_1997_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/merged/1997/990combined/core_1997_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">92.7 mb</td>
+<td style="text-align: right;">103.2 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">1996</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1996/990combined/core_1996_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1996/990combined/core_1996_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1996/990combined/core_1996_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1996/990combined/core_1996_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/merged/1996/990combined/core_1996_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">88 mb</td>
+<td style="text-align: right;">100.4 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">1995</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1995/990combined/core_1995_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1995/990combined/core_1995_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1995/990combined/core_1995_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1995/990combined/core_1995_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/merged/1995/990combined/core_1995_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">86.7 mb</td>
+<td style="text-align: right;">97.6 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">1994</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1994/990combined/core_1994_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1994/990combined/core_1994_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1994/990combined/core_1994_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1994/990combined/core_1994_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/merged/1994/990combined/core_1994_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">83.3 mb</td>
+<td style="text-align: right;">93.6 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">1993</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1993/990combined/core_1993_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1993/990combined/core_1993_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1993/990combined/core_1993_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1993/990combined/core_1993_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/merged/1993/990combined/core_1993_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">81.5 mb</td>
+<td style="text-align: right;">91.8 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">1992</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1992/990combined/core_1992_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1992/990combined/core_1992_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1992/990combined/core_1992_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1992/990combined/core_1992_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/merged/1992/990combined/core_1992_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">79.7 mb</td>
+<td style="text-align: right;">89.9 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">1991</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1991/990combined/core_1991_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1991/990combined/core_1991_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1991/990combined/core_1991_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1991/990combined/core_1991_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/merged/1991/990combined/core_1991_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">79 mb</td>
+<td style="text-align: right;">89.3 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">1990</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1990/990combined/core_1990_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1990/990combined/core_1990_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1990/990combined/core_1990_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1990/990combined/core_1990_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/merged/1990/990combined/core_1990_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">75.1 mb</td>
+<td style="text-align: right;">85.2 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">1989</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1989/990combined/core_1989_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1989/990combined/core_1989_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1989/990combined/core_1989_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1989/990combined/core_1989_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/merged/1989/990combined/core_1989_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">57.8 mb</td>
+<td style="text-align: right;">65.5 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">1988</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1988/990combined/core_1988_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1988/990combined/core_1988_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1988/990combined/core_1988_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1988/990combined/core_1988_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/merged/1988/990combined/core_1988_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">12.5 mb</td>
+<td style="text-align: right;">14.3 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">1987</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1987/990combined/core_1987_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1987/990combined/core_1987_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1987/990combined/core_1987_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1987/990combined/core_1987_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/merged/1987/990combined/core_1987_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">7.3 mb</td>
+<td style="text-align: right;">8.4 mb</td>
 </tr>
 </tbody>
 </table>
@@ -672,168 +671,168 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2011/990pf/core_2011_990pf.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2011/990pf/core_2011_990pf.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2011/990pf/core_2011_990pf_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2011/990pf/core_2011_990pf_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/merged/2011/990pf/core_2011_990pf_quality.html">Quality report</a></td>
-<td style="text-align: right;">40.1 mb</td>
+<td style="text-align: right;">43.1 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2010</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2010/990pf/core_2010_990pf.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2010/990pf/core_2010_990pf.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2010/990pf/core_2010_990pf_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2010/990pf/core_2010_990pf_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/merged/2010/990pf/core_2010_990pf_quality.html">Quality report</a></td>
-<td style="text-align: right;">41.5 mb</td>
+<td style="text-align: right;">44.8 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2009</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2009/990pf/core_2009_990pf.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2009/990pf/core_2009_990pf.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2009/990pf/core_2009_990pf_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2009/990pf/core_2009_990pf_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/merged/2009/990pf/core_2009_990pf_quality.html">Quality report</a></td>
-<td style="text-align: right;">40.9 mb</td>
+<td style="text-align: right;">44.1 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2008</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2008/990pf/core_2008_990pf.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2008/990pf/core_2008_990pf.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2008/990pf/core_2008_990pf_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2008/990pf/core_2008_990pf_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/merged/2008/990pf/core_2008_990pf_quality.html">Quality report</a></td>
-<td style="text-align: right;">38.6 mb</td>
+<td style="text-align: right;">41.6 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2007</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2007/990pf/core_2007_990pf.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2007/990pf/core_2007_990pf.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2007/990pf/core_2007_990pf_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2007/990pf/core_2007_990pf_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/merged/2007/990pf/core_2007_990pf_quality.html">Quality report</a></td>
-<td style="text-align: right;">37.1 mb</td>
+<td style="text-align: right;">39.9 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2006</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2006/990pf/core_2006_990pf.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2006/990pf/core_2006_990pf.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2006/990pf/core_2006_990pf_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2006/990pf/core_2006_990pf_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/merged/2006/990pf/core_2006_990pf_quality.html">Quality report</a></td>
-<td style="text-align: right;">35.8 mb</td>
+<td style="text-align: right;">38.5 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2005</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2005/990pf/core_2005_990pf.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2005/990pf/core_2005_990pf.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2005/990pf/core_2005_990pf_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2005/990pf/core_2005_990pf_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/merged/2005/990pf/core_2005_990pf_quality.html">Quality report</a></td>
-<td style="text-align: right;">36 mb</td>
+<td style="text-align: right;">38.8 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2004</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2004/990pf/core_2004_990pf.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2004/990pf/core_2004_990pf.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2004/990pf/core_2004_990pf_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2004/990pf/core_2004_990pf_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/merged/2004/990pf/core_2004_990pf_quality.html">Quality report</a></td>
-<td style="text-align: right;">34 mb</td>
+<td style="text-align: right;">36.7 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2003</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2003/990pf/core_2003_990pf.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2003/990pf/core_2003_990pf.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2003/990pf/core_2003_990pf_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2003/990pf/core_2003_990pf_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/merged/2003/990pf/core_2003_990pf_quality.html">Quality report</a></td>
-<td style="text-align: right;">33 mb</td>
+<td style="text-align: right;">35.6 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2002</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2002/990pf/core_2002_990pf.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2002/990pf/core_2002_990pf.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2002/990pf/core_2002_990pf_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2002/990pf/core_2002_990pf_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/merged/2002/990pf/core_2002_990pf_quality.html">Quality report</a></td>
-<td style="text-align: right;">31.3 mb</td>
+<td style="text-align: right;">33.7 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2001</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2001/990pf/core_2001_990pf.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2001/990pf/core_2001_990pf.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2001/990pf/core_2001_990pf_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2001/990pf/core_2001_990pf_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/merged/2001/990pf/core_2001_990pf_quality.html">Quality report</a></td>
-<td style="text-align: right;">29.3 mb</td>
+<td style="text-align: right;">31.6 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2000</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2000/990pf/core_2000_990pf.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2000/990pf/core_2000_990pf.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2000/990pf/core_2000_990pf_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/2000/990pf/core_2000_990pf_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/merged/2000/990pf/core_2000_990pf_quality.html">Quality report</a></td>
-<td style="text-align: right;">28.9 mb</td>
+<td style="text-align: right;">31.1 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">1999</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1999/990pf/core_1999_990pf.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1999/990pf/core_1999_990pf.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1999/990pf/core_1999_990pf_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1999/990pf/core_1999_990pf_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/merged/1999/990pf/core_1999_990pf_quality.html">Quality report</a></td>
-<td style="text-align: right;">26.1 mb</td>
+<td style="text-align: right;">28.1 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">1998</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1998/990pf/core_1998_990pf.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1998/990pf/core_1998_990pf.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1998/990pf/core_1998_990pf_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1998/990pf/core_1998_990pf_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/merged/1998/990pf/core_1998_990pf_quality.html">Quality report</a></td>
-<td style="text-align: right;">26.7 mb</td>
+<td style="text-align: right;">28.8 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">1997</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1997/990pf/core_1997_990pf.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1997/990pf/core_1997_990pf.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1997/990pf/core_1997_990pf_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1997/990pf/core_1997_990pf_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/merged/1997/990pf/core_1997_990pf_quality.html">Quality report</a></td>
-<td style="text-align: right;">23.3 mb</td>
+<td style="text-align: right;">25.3 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">1996</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1996/990pf/core_1996_990pf.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1996/990pf/core_1996_990pf.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1996/990pf/core_1996_990pf_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1996/990pf/core_1996_990pf_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/merged/1996/990pf/core_1996_990pf_quality.html">Quality report</a></td>
-<td style="text-align: right;">17.4 mb</td>
+<td style="text-align: right;">19.4 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">1995</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1995/990pf/core_1995_990pf.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1995/990pf/core_1995_990pf.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1995/990pf/core_1995_990pf_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1995/990pf/core_1995_990pf_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/merged/1995/990pf/core_1995_990pf_quality.html">Quality report</a></td>
-<td style="text-align: right;">16.1 mb</td>
+<td style="text-align: right;">17.7 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">1994</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1994/990pf/core_1994_990pf.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1994/990pf/core_1994_990pf.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1994/990pf/core_1994_990pf_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1994/990pf/core_1994_990pf_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/merged/1994/990pf/core_1994_990pf_quality.html">Quality report</a></td>
-<td style="text-align: right;">13.7 mb</td>
+<td style="text-align: right;">15 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><span class="core-gap-mark">1993</span></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1993/990pf/core_1993_990pf.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1993/990pf/core_1993_990pf.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1993/990pf/core_1993_990pf_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1993/990pf/core_1993_990pf_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/merged/1993/990pf/core_1993_990pf_quality.html">Quality report</a></td>
-<td style="text-align: right;">3.8 mb</td>
+<td style="text-align: right;">4.2 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">1992</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1992/990pf/core_1992_990pf.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1992/990pf/core_1992_990pf.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1992/990pf/core_1992_990pf_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1992/990pf/core_1992_990pf_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/merged/1992/990pf/core_1992_990pf_quality.html">Quality report</a></td>
-<td style="text-align: right;">14.3 mb</td>
+<td style="text-align: right;">15.7 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">1991</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1991/990pf/core_1991_990pf.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1991/990pf/core_1991_990pf.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1991/990pf/core_1991_990pf_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1991/990pf/core_1991_990pf_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/merged/1991/990pf/core_1991_990pf_quality.html">Quality report</a></td>
-<td style="text-align: right;">13.6 mb</td>
+<td style="text-align: right;">15 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">1990</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1990/990pf/core_1990_990pf.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1990/990pf/core_1990_990pf.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1990/990pf/core_1990_990pf_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1990/990pf/core_1990_990pf_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/merged/1990/990pf/core_1990_990pf_quality.html">Quality report</a></td>
-<td style="text-align: right;">13.1 mb</td>
+<td style="text-align: right;">14.4 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">1989</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1989/990pf/core_1989_990pf.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1989/990pf/core_1989_990pf.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1989/990pf/core_1989_990pf_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1989/990pf/core_1989_990pf_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/merged/1989/990pf/core_1989_990pf_quality.html">Quality report</a></td>
-<td style="text-align: right;">11.2 mb</td>
+<td style="text-align: right;">12.3 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">1988</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1988/990pf/core_1988_990pf.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1988/990pf/core_1988_990pf.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1988/990pf/core_1988_990pf_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_merged/core/1988/990pf/core_1988_990pf_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/merged/1988/990pf/core_1988_990pf_quality.html">Quality report</a></td>
-<td style="text-align: right;">1.4 mb</td>
+<td style="text-align: right;">1.6 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">1987</td>
@@ -1218,35 +1217,35 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/core/2024/990combined/core_2024_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/core/2024/990combined/core_2024_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/core/2024/990combined/core_2024_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/core/2024/990combined/core_2024_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/2024/990combined/core_2024_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">15.9 mb</td>
+<td style="text-align: right;">17.4 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2023</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/core/2023/990combined/core_2023_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/core/2023/990combined/core_2023_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/core/2023/990combined/core_2023_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/core/2023/990combined/core_2023_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/2023/990combined/core_2023_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">111.6 mb</td>
+<td style="text-align: right;">122.2 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2022</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/core/2022/990combined/core_2022_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/core/2022/990combined/core_2022_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/core/2022/990combined/core_2022_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/core/2022/990combined/core_2022_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/2022/990combined/core_2022_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">113.8 mb</td>
+<td style="text-align: right;">124.5 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2021</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/core/2021/990combined/core_2021_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/core/2021/990combined/core_2021_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/core/2021/990combined/core_2021_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/core/2021/990combined/core_2021_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/2021/990combined/core_2021_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">110.5 mb</td>
+<td style="text-align: right;">121 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2020</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/core/2020/990combined/core_2020_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/core/2020/990combined/core_2020_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/core/2020/990combined/core_2020_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/core/2020/990combined/core_2020_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/2020/990combined/core_2020_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">113 mb</td>
+<td style="text-align: right;">123.6 mb</td>
 </tr>
 </tbody>
 </table>
@@ -1274,91 +1273,91 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/core/2024/990combined/core_2024_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/core/2024/990combined/core_2024_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/core/2024/990combined/core_2024_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/core/2024/990combined/core_2024_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/2024/990combined/core_2024_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">15.9 mb</td>
+<td style="text-align: right;">17.4 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2023</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/core/2023/990combined/core_2023_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/core/2023/990combined/core_2023_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/core/2023/990combined/core_2023_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/core/2023/990combined/core_2023_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/2023/990combined/core_2023_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">111.6 mb</td>
+<td style="text-align: right;">122.2 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2022</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/core/2022/990combined/core_2022_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/core/2022/990combined/core_2022_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/core/2022/990combined/core_2022_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/core/2022/990combined/core_2022_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/2022/990combined/core_2022_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">113.8 mb</td>
+<td style="text-align: right;">124.5 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2021</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/core/2021/990combined/core_2021_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/core/2021/990combined/core_2021_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/core/2021/990combined/core_2021_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/core/2021/990combined/core_2021_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/2021/990combined/core_2021_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">110.5 mb</td>
+<td style="text-align: right;">121 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2020</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/core/2020/990combined/core_2020_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/core/2020/990combined/core_2020_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/core/2020/990combined/core_2020_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/core/2020/990combined/core_2020_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/2020/990combined/core_2020_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">113 mb</td>
+<td style="text-align: right;">123.6 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2019</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/core/2019/990combined/core_2019_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/core/2019/990combined/core_2019_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/core/2019/990combined/core_2019_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/core/2019/990combined/core_2019_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/2019/990combined/core_2019_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">114.4 mb</td>
+<td style="text-align: right;">125.2 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2018</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/core/2018/990combined/core_2018_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/core/2018/990combined/core_2018_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/core/2018/990combined/core_2018_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/core/2018/990combined/core_2018_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/2018/990combined/core_2018_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">114.1 mb</td>
+<td style="text-align: right;">125 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2017</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/core/2017/990combined/core_2017_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/core/2017/990combined/core_2017_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/core/2017/990combined/core_2017_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/core/2017/990combined/core_2017_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/2017/990combined/core_2017_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">113.6 mb</td>
+<td style="text-align: right;">124.3 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2016</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/core/2016/990combined/core_2016_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/core/2016/990combined/core_2016_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/core/2016/990combined/core_2016_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/core/2016/990combined/core_2016_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/2016/990combined/core_2016_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">113 mb</td>
+<td style="text-align: right;">123.7 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2015</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/core/2015/990combined/core_2015_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/core/2015/990combined/core_2015_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/core/2015/990combined/core_2015_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/core/2015/990combined/core_2015_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/2015/990combined/core_2015_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">112.5 mb</td>
+<td style="text-align: right;">123.2 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2014</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/core/2014/990combined/core_2014_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/core/2014/990combined/core_2014_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/core/2014/990combined/core_2014_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/core/2014/990combined/core_2014_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/2014/990combined/core_2014_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">110.8 mb</td>
+<td style="text-align: right;">121.3 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2013</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/core/2013/990combined/core_2013_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/core/2013/990combined/core_2013_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/core/2013/990combined/core_2013_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/core/2013/990combined/core_2013_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/2013/990combined/core_2013_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">108.6 mb</td>
+<td style="text-align: right;">119.1 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2012</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/core/2012/990combined/core_2012_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/core/2012/990combined/core_2012_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/core/2012/990combined/core_2012_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/core/2012/990combined/core_2012_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/2012/990combined/core_2012_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">103.6 mb</td>
+<td style="text-align: right;">113.7 mb</td>
 </tr>
 </tbody>
 </table>
@@ -1545,7 +1544,47 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="section-legacy" class="level2">
 <h2 data-anchor-id="section-legacy">Legacy Panel (1987–2011)</h2>
-<p>Pre-SOI-era filings harmonized from the historical NCCS CORE bucket. No dedup is applied; every row from the source legacy files is preserved. Use this when you need the full pre-2012 record including duplicates.</p>
+<p>Pre-SOI-era filings harmonized from the historical NCCS CORE bucket. Each return (one EIN and one period end) has one row. Each yearly NCCS file carried some returns forward from the year before, so the same return can appear in more than one source file. These files keep the copy from the newest source file. Where that copy has a blank value and an older copy has the value, these files hold the value. The column <code>source_file_year</code> gives the year of the NCCS file a row came from.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Corrected on 2026-12-07">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Corrected on 2026-12-07
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>If you count returns or sum amounts for 1987 to 2011 from a download made before 2026-12-07, download the files again and rerun. The <a href="https://nccs.urban.org/nccs/changelog/">data changelog</a> says what changed.</p>
+</div>
+</div>
+<p><strong>Earlier versions.</strong> NCCS keeps each earlier version unchanged, under <code>s3://nccsdata/</code>:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Folder</th>
+<th style="text-align: left;">What it holds</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>processed_legacy/core/_superseded-2026-11/</code></td>
+<td style="text-align: left;">The Legacy files published before 2026-11-24. They repeat some returns.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>processed_legacy/core/_superseded-2026-12/</code></td>
+<td style="text-align: left;">The Legacy files published from 2026-11-24 to 2026-12-07. One row per return, with some values blank that the current files hold.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>processed_merged/core/_superseded-2026-11/</code></td>
+<td style="text-align: left;">The merged panel files for 1987 to 2011 published before 2026-12-07. One row per return. They lack returns that the current files hold, most of them for tax year 1999.</td>
+</tr>
+</tbody>
+</table>
 <section id="section-legacy-990combined" class="level3">
 <h3 data-anchor-id="section-legacy-990combined">990 Combined — legacy</h3>
 <div class="cell">
@@ -1566,35 +1605,35 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2011/990combined/core_2011_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2011/990combined/core_2011_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2011/990combined/core_2011_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2011/990combined/core_2011_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/legacy/2011/990combined/core_2011_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">137.8 mb</td>
+<td style="text-align: right;">147.9 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2010</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2010/990combined/core_2010_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2010/990combined/core_2010_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2010/990combined/core_2010_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2010/990combined/core_2010_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/legacy/2010/990combined/core_2010_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">157.3 mb</td>
+<td style="text-align: right;">152.9 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2009</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2009/990combined/core_2009_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2009/990combined/core_2009_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2009/990combined/core_2009_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2009/990combined/core_2009_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/legacy/2009/990combined/core_2009_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">165.7 mb</td>
+<td style="text-align: right;">152.5 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2008</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2008/990combined/core_2008_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2008/990combined/core_2008_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2008/990combined/core_2008_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2008/990combined/core_2008_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/legacy/2008/990combined/core_2008_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">167.9 mb</td>
+<td style="text-align: right;">152.4 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2007</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2007/990combined/core_2007_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2007/990combined/core_2007_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2007/990combined/core_2007_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2007/990combined/core_2007_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/legacy/2007/990combined/core_2007_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">171.8 mb</td>
+<td style="text-align: right;">154.8 mb</td>
 </tr>
 </tbody>
 </table>
@@ -1622,175 +1661,175 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2011/990combined/core_2011_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2011/990combined/core_2011_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2011/990combined/core_2011_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2011/990combined/core_2011_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/legacy/2011/990combined/core_2011_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">137.8 mb</td>
+<td style="text-align: right;">147.9 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2010</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2010/990combined/core_2010_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2010/990combined/core_2010_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2010/990combined/core_2010_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2010/990combined/core_2010_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/legacy/2010/990combined/core_2010_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">157.3 mb</td>
+<td style="text-align: right;">152.9 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2009</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2009/990combined/core_2009_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2009/990combined/core_2009_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2009/990combined/core_2009_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2009/990combined/core_2009_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/legacy/2009/990combined/core_2009_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">165.7 mb</td>
+<td style="text-align: right;">152.5 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2008</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2008/990combined/core_2008_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2008/990combined/core_2008_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2008/990combined/core_2008_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2008/990combined/core_2008_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/legacy/2008/990combined/core_2008_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">167.9 mb</td>
+<td style="text-align: right;">152.4 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2007</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2007/990combined/core_2007_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2007/990combined/core_2007_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2007/990combined/core_2007_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2007/990combined/core_2007_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/legacy/2007/990combined/core_2007_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">171.8 mb</td>
+<td style="text-align: right;">154.8 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2006</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2006/990combined/core_2006_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2006/990combined/core_2006_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2006/990combined/core_2006_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2006/990combined/core_2006_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/legacy/2006/990combined/core_2006_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">162.6 mb</td>
+<td style="text-align: right;">149 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2005</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2005/990combined/core_2005_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2005/990combined/core_2005_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2005/990combined/core_2005_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2005/990combined/core_2005_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/legacy/2005/990combined/core_2005_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">162.9 mb</td>
+<td style="text-align: right;">145.2 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2004</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2004/990combined/core_2004_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2004/990combined/core_2004_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2004/990combined/core_2004_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2004/990combined/core_2004_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/legacy/2004/990combined/core_2004_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">158.4 mb</td>
+<td style="text-align: right;">141.3 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2003</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2003/990combined/core_2003_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2003/990combined/core_2003_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2003/990combined/core_2003_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2003/990combined/core_2003_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/legacy/2003/990combined/core_2003_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">151.4 mb</td>
+<td style="text-align: right;">137.1 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2002</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2002/990combined/core_2002_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2002/990combined/core_2002_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2002/990combined/core_2002_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2002/990combined/core_2002_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/legacy/2002/990combined/core_2002_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">138.3 mb</td>
+<td style="text-align: right;">129.3 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2001</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2001/990combined/core_2001_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2001/990combined/core_2001_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2001/990combined/core_2001_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2001/990combined/core_2001_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/legacy/2001/990combined/core_2001_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">135.3 mb</td>
+<td style="text-align: right;">127.1 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2000</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2000/990combined/core_2000_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2000/990combined/core_2000_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2000/990combined/core_2000_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2000/990combined/core_2000_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/legacy/2000/990combined/core_2000_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">119.4 mb</td>
+<td style="text-align: right;">122.6 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">1999</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1999/990combined/core_1999_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1999/990combined/core_1999_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1999/990combined/core_1999_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1999/990combined/core_1999_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/legacy/1999/990combined/core_1999_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">70.9 mb</td>
+<td style="text-align: right;">122.7 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">1998</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1998/990combined/core_1998_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1998/990combined/core_1998_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1998/990combined/core_1998_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1998/990combined/core_1998_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/legacy/1998/990combined/core_1998_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">168.8 mb</td>
+<td style="text-align: right;">115.4 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">1997</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1997/990combined/core_1997_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1997/990combined/core_1997_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1997/990combined/core_1997_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1997/990combined/core_1997_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/legacy/1997/990combined/core_1997_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">114.4 mb</td>
+<td style="text-align: right;">99.4 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">1996</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1996/990combined/core_1996_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1996/990combined/core_1996_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1996/990combined/core_1996_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1996/990combined/core_1996_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/legacy/1996/990combined/core_1996_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">102.7 mb</td>
+<td style="text-align: right;">96.2 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">1995</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1995/990combined/core_1995_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1995/990combined/core_1995_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1995/990combined/core_1995_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1995/990combined/core_1995_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/legacy/1995/990combined/core_1995_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">100.8 mb</td>
+<td style="text-align: right;">93.5 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">1994</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1994/990combined/core_1994_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1994/990combined/core_1994_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1994/990combined/core_1994_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1994/990combined/core_1994_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/legacy/1994/990combined/core_1994_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">97.7 mb</td>
+<td style="text-align: right;">89.6 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">1993</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1993/990combined/core_1993_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1993/990combined/core_1993_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1993/990combined/core_1993_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1993/990combined/core_1993_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/legacy/1993/990combined/core_1993_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">94.8 mb</td>
+<td style="text-align: right;">87.9 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">1992</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1992/990combined/core_1992_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1992/990combined/core_1992_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1992/990combined/core_1992_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1992/990combined/core_1992_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/legacy/1992/990combined/core_1992_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">93 mb</td>
+<td style="text-align: right;">86 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">1991</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1991/990combined/core_1991_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1991/990combined/core_1991_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1991/990combined/core_1991_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1991/990combined/core_1991_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/legacy/1991/990combined/core_1991_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">93.3 mb</td>
+<td style="text-align: right;">85.4 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">1990</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1990/990combined/core_1990_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1990/990combined/core_1990_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1990/990combined/core_1990_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1990/990combined/core_1990_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/legacy/1990/990combined/core_1990_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">88.3 mb</td>
+<td style="text-align: right;">81.4 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">1989</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1989/990combined/core_1989_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1989/990combined/core_1989_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1989/990combined/core_1989_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1989/990combined/core_1989_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/legacy/1989/990combined/core_1989_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">65.8 mb</td>
+<td style="text-align: right;">62.6 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">1988</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1988/990combined/core_1988_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1988/990combined/core_1988_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1988/990combined/core_1988_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1988/990combined/core_1988_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/legacy/1988/990combined/core_1988_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">16.4 mb</td>
+<td style="text-align: right;">13.6 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">1987</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1987/990combined/core_1987_990combined.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1987/990combined/core_1987_990combined.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1987/990combined/core_1987_990combined_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1987/990combined/core_1987_990combined_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/legacy/1987/990combined/core_1987_990combined_quality.html">Quality report</a></td>
-<td style="text-align: right;">6.9 mb</td>
+<td style="text-align: right;">8 mb</td>
 </tr>
 </tbody>
 </table>
@@ -1819,35 +1858,35 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2011/990pf/core_2011_990pf.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2011/990pf/core_2011_990pf.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2011/990pf/core_2011_990pf_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2011/990pf/core_2011_990pf_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/legacy/2011/990pf/core_2011_990pf_quality.html">Quality report</a></td>
-<td style="text-align: right;">39.9 mb</td>
+<td style="text-align: right;">42 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2010</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2010/990pf/core_2010_990pf.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2010/990pf/core_2010_990pf.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2010/990pf/core_2010_990pf_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2010/990pf/core_2010_990pf_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/legacy/2010/990pf/core_2010_990pf_quality.html">Quality report</a></td>
-<td style="text-align: right;">44.6 mb</td>
+<td style="text-align: right;">43.6 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2009</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2009/990pf/core_2009_990pf.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2009/990pf/core_2009_990pf.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2009/990pf/core_2009_990pf_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2009/990pf/core_2009_990pf_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/legacy/2009/990pf/core_2009_990pf_quality.html">Quality report</a></td>
-<td style="text-align: right;">43.6 mb</td>
+<td style="text-align: right;">42.9 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2008</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2008/990pf/core_2008_990pf.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2008/990pf/core_2008_990pf.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2008/990pf/core_2008_990pf_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2008/990pf/core_2008_990pf_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/legacy/2008/990pf/core_2008_990pf_quality.html">Quality report</a></td>
-<td style="text-align: right;">40.9 mb</td>
+<td style="text-align: right;">40.5 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2007</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2007/990pf/core_2007_990pf.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2007/990pf/core_2007_990pf.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2007/990pf/core_2007_990pf_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2007/990pf/core_2007_990pf_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/legacy/2007/990pf/core_2007_990pf_quality.html">Quality report</a></td>
-<td style="text-align: right;">39.9 mb</td>
+<td style="text-align: right;">38.9 mb</td>
 </tr>
 </tbody>
 </table>
@@ -1875,84 +1914,84 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2011/990pf/core_2011_990pf.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2011/990pf/core_2011_990pf.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2011/990pf/core_2011_990pf_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2011/990pf/core_2011_990pf_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/legacy/2011/990pf/core_2011_990pf_quality.html">Quality report</a></td>
-<td style="text-align: right;">39.9 mb</td>
+<td style="text-align: right;">42 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2010</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2010/990pf/core_2010_990pf.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2010/990pf/core_2010_990pf.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2010/990pf/core_2010_990pf_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2010/990pf/core_2010_990pf_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/legacy/2010/990pf/core_2010_990pf_quality.html">Quality report</a></td>
-<td style="text-align: right;">44.6 mb</td>
+<td style="text-align: right;">43.6 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2009</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2009/990pf/core_2009_990pf.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2009/990pf/core_2009_990pf.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2009/990pf/core_2009_990pf_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2009/990pf/core_2009_990pf_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/legacy/2009/990pf/core_2009_990pf_quality.html">Quality report</a></td>
-<td style="text-align: right;">43.6 mb</td>
+<td style="text-align: right;">42.9 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2008</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2008/990pf/core_2008_990pf.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2008/990pf/core_2008_990pf.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2008/990pf/core_2008_990pf_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2008/990pf/core_2008_990pf_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/legacy/2008/990pf/core_2008_990pf_quality.html">Quality report</a></td>
-<td style="text-align: right;">40.9 mb</td>
+<td style="text-align: right;">40.5 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2007</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2007/990pf/core_2007_990pf.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2007/990pf/core_2007_990pf.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2007/990pf/core_2007_990pf_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2007/990pf/core_2007_990pf_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/legacy/2007/990pf/core_2007_990pf_quality.html">Quality report</a></td>
-<td style="text-align: right;">39.9 mb</td>
+<td style="text-align: right;">38.9 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2006</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2006/990pf/core_2006_990pf.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2006/990pf/core_2006_990pf.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2006/990pf/core_2006_990pf_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2006/990pf/core_2006_990pf_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/legacy/2006/990pf/core_2006_990pf_quality.html">Quality report</a></td>
-<td style="text-align: right;">39.3 mb</td>
+<td style="text-align: right;">37.5 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2005</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2005/990pf/core_2005_990pf.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2005/990pf/core_2005_990pf.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2005/990pf/core_2005_990pf_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2005/990pf/core_2005_990pf_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/legacy/2005/990pf/core_2005_990pf_quality.html">Quality report</a></td>
-<td style="text-align: right;">39.9 mb</td>
+<td style="text-align: right;">37.8 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2004</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2004/990pf/core_2004_990pf.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2004/990pf/core_2004_990pf.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2004/990pf/core_2004_990pf_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2004/990pf/core_2004_990pf_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/legacy/2004/990pf/core_2004_990pf_quality.html">Quality report</a></td>
-<td style="text-align: right;">36.3 mb</td>
+<td style="text-align: right;">35.7 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2003</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2003/990pf/core_2003_990pf.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2003/990pf/core_2003_990pf.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2003/990pf/core_2003_990pf_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2003/990pf/core_2003_990pf_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/legacy/2003/990pf/core_2003_990pf_quality.html">Quality report</a></td>
-<td style="text-align: right;">35.7 mb</td>
+<td style="text-align: right;">34.6 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2002</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2002/990pf/core_2002_990pf.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2002/990pf/core_2002_990pf.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2002/990pf/core_2002_990pf_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2002/990pf/core_2002_990pf_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/legacy/2002/990pf/core_2002_990pf_quality.html">Quality report</a></td>
-<td style="text-align: right;">33.6 mb</td>
+<td style="text-align: right;">32.8 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2001</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2001/990pf/core_2001_990pf.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2001/990pf/core_2001_990pf.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2001/990pf/core_2001_990pf_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2001/990pf/core_2001_990pf_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/legacy/2001/990pf/core_2001_990pf_quality.html">Quality report</a></td>
-<td style="text-align: right;">31.8 mb</td>
+<td style="text-align: right;">30.8 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2000</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2000/990pf/core_2000_990pf.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2000/990pf/core_2000_990pf.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2000/990pf/core_2000_990pf_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/2000/990pf/core_2000_990pf_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/legacy/2000/990pf/core_2000_990pf_quality.html">Quality report</a></td>
-<td style="text-align: right;">31.4 mb</td>
+<td style="text-align: right;">30.3 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">1999</td>
@@ -1966,35 +2005,35 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1998/990pf/core_1998_990pf.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1998/990pf/core_1998_990pf.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1998/990pf/core_1998_990pf_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1998/990pf/core_1998_990pf_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/legacy/1998/990pf/core_1998_990pf_quality.html">Quality report</a></td>
-<td style="text-align: right;">27.3 mb</td>
+<td style="text-align: right;">28 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">1997</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1997/990pf/core_1997_990pf.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1997/990pf/core_1997_990pf.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1997/990pf/core_1997_990pf_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1997/990pf/core_1997_990pf_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/legacy/1997/990pf/core_1997_990pf_quality.html">Quality report</a></td>
-<td style="text-align: right;">23.3 mb</td>
+<td style="text-align: right;">24.6 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">1996</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1996/990pf/core_1996_990pf.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1996/990pf/core_1996_990pf.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1996/990pf/core_1996_990pf_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1996/990pf/core_1996_990pf_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/legacy/1996/990pf/core_1996_990pf_quality.html">Quality report</a></td>
-<td style="text-align: right;">19 mb</td>
+<td style="text-align: right;">18.7 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">1995</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1995/990pf/core_1995_990pf.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1995/990pf/core_1995_990pf.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1995/990pf/core_1995_990pf_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1995/990pf/core_1995_990pf_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/legacy/1995/990pf/core_1995_990pf_quality.html">Quality report</a></td>
-<td style="text-align: right;">17.7 mb</td>
+<td style="text-align: right;">17.1 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">1994</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1994/990pf/core_1994_990pf.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1994/990pf/core_1994_990pf.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1994/990pf/core_1994_990pf_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1994/990pf/core_1994_990pf_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/legacy/1994/990pf/core_1994_990pf_quality.html">Quality report</a></td>
-<td style="text-align: right;">14.8 mb</td>
+<td style="text-align: right;">14.5 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><span class="core-gap-mark">1993</span></td>
@@ -2008,42 +2047,42 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1992/990pf/core_1992_990pf.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1992/990pf/core_1992_990pf.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1992/990pf/core_1992_990pf_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1992/990pf/core_1992_990pf_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/legacy/1992/990pf/core_1992_990pf_quality.html">Quality report</a></td>
-<td style="text-align: right;">14.6 mb</td>
+<td style="text-align: right;">15.2 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">1991</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1991/990pf/core_1991_990pf.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1991/990pf/core_1991_990pf.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1991/990pf/core_1991_990pf_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1991/990pf/core_1991_990pf_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/legacy/1991/990pf/core_1991_990pf_quality.html">Quality report</a></td>
-<td style="text-align: right;">14.1 mb</td>
+<td style="text-align: right;">14.5 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">1990</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1990/990pf/core_1990_990pf.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1990/990pf/core_1990_990pf.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1990/990pf/core_1990_990pf_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1990/990pf/core_1990_990pf_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/legacy/1990/990pf/core_1990_990pf_quality.html">Quality report</a></td>
-<td style="text-align: right;">14 mb</td>
+<td style="text-align: right;">13.9 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">1989</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1989/990pf/core_1989_990pf.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1989/990pf/core_1989_990pf.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1989/990pf/core_1989_990pf_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1989/990pf/core_1989_990pf_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/legacy/1989/990pf/core_1989_990pf_quality.html">Quality report</a></td>
-<td style="text-align: right;">11.8 mb</td>
+<td style="text-align: right;">11.9 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">1988</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1988/990pf/core_1988_990pf.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1988/990pf/core_1988_990pf.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1988/990pf/core_1988_990pf_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1988/990pf/core_1988_990pf_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/legacy/1988/990pf/core_1988_990pf_quality.html">Quality report</a></td>
-<td style="text-align: right;">1.8 mb</td>
+<td style="text-align: right;">1.5 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">1987</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1987/990pf/core_1987_990pf.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1987/990pf/core_1987_990pf.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1987/990pf/core_1987_990pf_dictionary.csv">CSV</a> · <a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed_legacy/core/1987/990pf/core_1987_990pf_dictionary.parquet">Parquet</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-core/quality-reports/legacy/1987/990pf/core_1987_990pf_quality.html">Quality report</a></td>
-<td style="text-align: right;">0.4 mb</td>
+<td style="text-align: right;">0.5 mb</td>
 </tr>
 </tbody>
 </table>
@@ -2062,10 +2101,55 @@ ul.task-list li input[type="checkbox"] {
 <section id="section-classic" class="level2">
 <h2 data-anchor-id="section-classic">Classic NCCS format</h2>
 <p>The scope-file layout that decades of published nonprofit research were built on. Each year’s filers split along two axes — <strong>tax-exempt class</strong> (501c3 charities vs.&nbsp;all other 501c types) and <strong>form scope</strong> (PC = full 990 only, PZ = 990 + 990EZ) — producing five familiar products with a schema that has been stable since 1989.</p>
-<p>This line is maintained as a first-class offering alongside the harmonized panel: the reference vintages below are retained permanently for replication, and new tax years in this layout are generated automatically from the harmonized panel going forward (<a href="https://github.com/UrbanInstitute/nccs-contracts/blob/main/decisions/0043-legacy-format-compatibility-views.md">ADR 0043</a>), so classic-format code keeps working while quietly inheriting the harmonization fixes. Note the values in newly generated years are the harmonized, quality-gated values under classic column names — format-compatible with your code, not byte-identical with pre-2026 downloads.</p>
-<p><strong>Shared dictionaries</strong> (PC/PZ variants share a single dictionary; PF has its own):</p>
+<p>NCCS keeps these files so that code written for this layout keeps working, and does not add years after 2023. The years covered differ by file group:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">File group</th>
+<th style="text-align: left;">Years</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">PC (Form 990 only), charities and other nonprofits</td>
+<td style="text-align: left;">2012 to 2023</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">PZ (Form 990 and 990-EZ), charities and other nonprofits</td>
+<td style="text-align: left;">1989 to 2023</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">PF (private foundations)</td>
+<td style="text-align: left;">1987 to 2023</td>
+</tr>
+</tbody>
+</table>
+<p>For later years, and for later corrections, use the <a href="#section-merged">harmonized panel</a>.</p>
+<div id="classic-correction" class="callout callout-style-default callout-warning callout-titled" title="Corrected on 2026-12-07: download again">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Corrected on 2026-12-07: download again
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>If you downloaded a charity or nonprofit file (file names ending in <code>-V1</code>) between April 2025 and 2026-12-07, download it again. Dollar amounts in the earlier files can be wrong. The private foundation files did not change. The <a href="https://nccs.urban.org/nccs/changelog/">data changelog</a> says what changed, what the corrected files do not hold, and where the earlier files are.</p>
+</div>
+</div>
+<p><strong>Dictionaries.</strong> Each of the four charity and nonprofit file groups has its own dictionary, which gives the years each column covers. One table gives the harmonized panel name for each classic column name.</p>
 <ul>
-<li><a href="https://nccsdata.s3.amazonaws.com/harmonized/core/CORE-HRMN_dd.csv">PC/PZ data dictionary</a></li>
+<li><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501c3-pc/dd/DD-CORE-501C3-CHARITIES-PC-HRMN-V1.csv">Charities, Form 990 only (PC)</a></li>
+<li><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501c3-pz/dd/DD-CORE-501C3-CHARITIES-PZ-HRMN-V1.csv">Charities, Form 990 or 990-EZ (PZ)</a></li>
+<li><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501ce-pc/dd/DD-CORE-501CE-NONPROFIT-PC-HRMN-V1.csv">Other nonprofits, Form 990 only (PC)</a></li>
+<li><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501ce-pz/dd/DD-CORE-501CE-NONPROFIT-PZ-HRMN-V1.csv">Other nonprofits, Form 990 or 990-EZ (PZ)</a></li>
+<li><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/dd/HARMONIZED-COLUMN-MAP.csv">Classic column name to harmonized panel column name</a></li>
+<li><a href="https://nccsdata.s3.amazonaws.com/harmonized/core/CORE-HRMN_dd.csv">Earlier shared PC/PZ dictionary</a> (unchanged)</li>
 <li><a href="https://nccsdata.s3.amazonaws.com/harmonized/core/501c3-pf/dd/DD-PF-HRMN-V0.csv">PF data dictionary</a></li>
 </ul>
 <section id="c3-charities-pc-full-990-only" class="level3">
@@ -2084,62 +2168,62 @@ ul.task-list li input[type="checkbox"] {
 <tr class="odd">
 <td style="text-align: left;">2023</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501c3-pc/marts/CORE-2023-501C3-CHARITIES-PC-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">29.4 mb</td>
+<td style="text-align: left;">269.6 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2022</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501c3-pc/marts/CORE-2022-501C3-CHARITIES-PC-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">296 mb</td>
+<td style="text-align: left;">265.9 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2021</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501c3-pc/marts/CORE-2021-501C3-CHARITIES-PC-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">485.6 mb</td>
+<td style="text-align: left;">238.9 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2020</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501c3-pc/marts/CORE-2020-501C3-CHARITIES-PC-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">258.3 mb</td>
+<td style="text-align: left;">248.7 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2019</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501c3-pc/marts/CORE-2019-501C3-CHARITIES-PC-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">233.6 mb</td>
+<td style="text-align: left;">251.5 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2018</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501c3-pc/marts/CORE-2018-501C3-CHARITIES-PC-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">217.4 mb</td>
+<td style="text-align: left;">247.9 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2017</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501c3-pc/marts/CORE-2017-501C3-CHARITIES-PC-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">203.6 mb</td>
+<td style="text-align: left;">244.4 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2016</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501c3-pc/marts/CORE-2016-501C3-CHARITIES-PC-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">193 mb</td>
+<td style="text-align: left;">240.5 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2015</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501c3-pc/marts/CORE-2015-501C3-CHARITIES-PC-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">190.3 mb</td>
+<td style="text-align: left;">237 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2014</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501c3-pc/marts/CORE-2014-501C3-CHARITIES-PC-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">187.8 mb</td>
+<td style="text-align: left;">232.9 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2013</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501c3-pc/marts/CORE-2013-501C3-CHARITIES-PC-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">219.8 mb</td>
+<td style="text-align: left;">227.8 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2012</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501c3-pc/marts/CORE-2012-501C3-CHARITIES-PC-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">227.5 mb</td>
+<td style="text-align: left;">206.8 mb</td>
 </tr>
 </tbody>
 </table>
@@ -2162,177 +2246,177 @@ ul.task-list li input[type="checkbox"] {
 <tr class="odd">
 <td style="text-align: left;">2023</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501c3-pz/marts/CORE-2023-501C3-CHARITIES-PZ-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">30.5 mb</td>
+<td style="text-align: left;">352.9 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2022</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501c3-pz/marts/CORE-2022-501C3-CHARITIES-PZ-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">272.3 mb</td>
+<td style="text-align: left;">352.2 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2021</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501c3-pz/marts/CORE-2021-501C3-CHARITIES-PZ-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">544.7 mb</td>
+<td style="text-align: left;">325.1 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2020</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501c3-pz/marts/CORE-2020-501C3-CHARITIES-PZ-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">379.4 mb</td>
+<td style="text-align: left;">340.1 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2019</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501c3-pz/marts/CORE-2019-501C3-CHARITIES-PZ-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">370.2 mb</td>
+<td style="text-align: left;">343.6 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2018</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501c3-pz/marts/CORE-2018-501C3-CHARITIES-PZ-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">361.7 mb</td>
+<td style="text-align: left;">340.7 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2017</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501c3-pz/marts/CORE-2017-501C3-CHARITIES-PZ-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">352.7 mb</td>
+<td style="text-align: left;">336.1 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2016</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501c3-pz/marts/CORE-2016-501C3-CHARITIES-PZ-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">329 mb</td>
+<td style="text-align: left;">332.5 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2015</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501c3-pz/marts/CORE-2015-501C3-CHARITIES-PZ-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">322 mb</td>
+<td style="text-align: left;">328.9 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2014</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501c3-pz/marts/CORE-2014-501C3-CHARITIES-PZ-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">316.1 mb</td>
+<td style="text-align: left;">323.1 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2013</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501c3-pz/marts/CORE-2013-501C3-CHARITIES-PZ-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">385.7 mb</td>
+<td style="text-align: left;">317.7 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2012</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501c3-pz/marts/CORE-2012-501C3-CHARITIES-PZ-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">365.1 mb</td>
+<td style="text-align: left;">294.3 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2011</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501c3-pz/marts/CORE-2011-501C3-CHARITIES-PZ-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">286.3 mb</td>
+<td style="text-align: left;">164.8 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2010</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501c3-pz/marts/CORE-2010-501C3-CHARITIES-PZ-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">264.3 mb</td>
+<td style="text-align: left;">164 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2009</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501c3-pz/marts/CORE-2009-501C3-CHARITIES-PZ-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">286.6 mb</td>
+<td style="text-align: left;">160.9 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2008</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501c3-pz/marts/CORE-2008-501C3-CHARITIES-PZ-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">251.8 mb</td>
+<td style="text-align: left;">162.1 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2007</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501c3-pz/marts/CORE-2007-501C3-CHARITIES-PZ-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">304.9 mb</td>
+<td style="text-align: left;">164.9 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2006</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501c3-pz/marts/CORE-2006-501C3-CHARITIES-PZ-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">251.8 mb</td>
+<td style="text-align: left;">158.2 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2005</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501c3-pz/marts/CORE-2005-501C3-CHARITIES-PZ-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">233.7 mb</td>
+<td style="text-align: left;">152.9 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2004</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501c3-pz/marts/CORE-2004-501C3-CHARITIES-PZ-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">231.5 mb</td>
+<td style="text-align: left;">146.6 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2003</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501c3-pz/marts/CORE-2003-501C3-CHARITIES-PZ-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">219.2 mb</td>
+<td style="text-align: left;">141 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2002</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501c3-pz/marts/CORE-2002-501C3-CHARITIES-PZ-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">207.6 mb</td>
+<td style="text-align: left;">130.1 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2001</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501c3-pz/marts/CORE-2001-501C3-CHARITIES-PZ-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">185.6 mb</td>
+<td style="text-align: left;">125.6 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2000</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501c3-pz/marts/CORE-2000-501C3-CHARITIES-PZ-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">187.2 mb</td>
+<td style="text-align: left;">123.5 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">1999</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501c3-pz/marts/CORE-1999-501C3-CHARITIES-PZ-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">199.5 mb</td>
+<td style="text-align: left;">119 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">1998</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501c3-pz/marts/CORE-1998-501C3-CHARITIES-PZ-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">198.7 mb</td>
+<td style="text-align: left;">112.6 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">1997</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501c3-pz/marts/CORE-1997-501C3-CHARITIES-PZ-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">189.5 mb</td>
+<td style="text-align: left;">102.9 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">1996</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501c3-pz/marts/CORE-1996-501C3-CHARITIES-PZ-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">178.4 mb</td>
+<td style="text-align: left;">84.3 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">1995</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501c3-pz/marts/CORE-1995-501C3-CHARITIES-PZ-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">116.6 mb</td>
+<td style="text-align: left;">77.9 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">1994</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501c3-pz/marts/CORE-1994-501C3-CHARITIES-PZ-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">104.5 mb</td>
+<td style="text-align: left;">73.7 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">1993</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501c3-pz/marts/CORE-1993-501C3-CHARITIES-PZ-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">98.3 mb</td>
+<td style="text-align: left;">70.2 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">1992</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501c3-pz/marts/CORE-1992-501C3-CHARITIES-PZ-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">93.4 mb</td>
+<td style="text-align: left;">67.5 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">1991</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501c3-pz/marts/CORE-1991-501C3-CHARITIES-PZ-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">88.9 mb</td>
+<td style="text-align: left;">62.9 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">1990</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501c3-pz/marts/CORE-1990-501C3-CHARITIES-PZ-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">88.8 mb</td>
+<td style="text-align: left;">58.3 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">1989</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501c3-pz/marts/CORE-1989-501C3-CHARITIES-PZ-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">86.5 mb</td>
+<td style="text-align: left;">43.7 mb</td>
 </tr>
 </tbody>
 </table>
@@ -2355,62 +2439,62 @@ ul.task-list li input[type="checkbox"] {
 <tr class="odd">
 <td style="text-align: left;">2023</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501ce-pc/marts/CORE-2023-501CE-NONPROFIT-PC-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">10.1 mb</td>
+<td style="text-align: left;">74.2 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2022</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501ce-pc/marts/CORE-2022-501CE-NONPROFIT-PC-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">75.1 mb</td>
+<td style="text-align: left;">74.6 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2021</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501ce-pc/marts/CORE-2021-501CE-NONPROFIT-PC-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">118.8 mb</td>
+<td style="text-align: left;">67.6 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2020</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501ce-pc/marts/CORE-2020-501CE-NONPROFIT-PC-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">65.4 mb</td>
+<td style="text-align: left;">74 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2019</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501ce-pc/marts/CORE-2019-501CE-NONPROFIT-PC-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">59.5 mb</td>
+<td style="text-align: left;">76.6 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2018</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501ce-pc/marts/CORE-2018-501CE-NONPROFIT-PC-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">56.2 mb</td>
+<td style="text-align: left;">77.2 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2017</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501ce-pc/marts/CORE-2017-501CE-NONPROFIT-PC-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">54 mb</td>
+<td style="text-align: left;">77.7 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2016</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501ce-pc/marts/CORE-2016-501CE-NONPROFIT-PC-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">52.3 mb</td>
+<td style="text-align: left;">77.9 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2015</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501ce-pc/marts/CORE-2015-501CE-NONPROFIT-PC-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">52.4 mb</td>
+<td style="text-align: left;">77.9 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2014</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501ce-pc/marts/CORE-2014-501CE-NONPROFIT-PC-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">52.6 mb</td>
+<td style="text-align: left;">77.7 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2013</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501ce-pc/marts/CORE-2013-501CE-NONPROFIT-PC-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">65.1 mb</td>
+<td style="text-align: left;">77 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2012</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501ce-pc/marts/CORE-2012-501CE-NONPROFIT-PC-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">67.3 mb</td>
+<td style="text-align: left;">69.9 mb</td>
 </tr>
 </tbody>
 </table>
@@ -2433,177 +2517,177 @@ ul.task-list li input[type="checkbox"] {
 <tr class="odd">
 <td style="text-align: left;">2023</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501ce-pz/marts/CORE-2023-501CE-NONPROFIT-PZ-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">10.7 mb</td>
+<td style="text-align: left;">94.8 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2022</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501ce-pz/marts/CORE-2022-501CE-NONPROFIT-PZ-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">75.2 mb</td>
+<td style="text-align: left;">96.8 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2021</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501ce-pz/marts/CORE-2021-501CE-NONPROFIT-PZ-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">144.8 mb</td>
+<td style="text-align: left;">90.9 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2020</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501ce-pz/marts/CORE-2020-501CE-NONPROFIT-PZ-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">106 mb</td>
+<td style="text-align: left;">99.7 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2019</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501ce-pz/marts/CORE-2019-501CE-NONPROFIT-PZ-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">106.2 mb</td>
+<td style="text-align: left;">103.1 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2018</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501ce-pz/marts/CORE-2018-501CE-NONPROFIT-PZ-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">107.3 mb</td>
+<td style="text-align: left;">104.8 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2017</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501ce-pz/marts/CORE-2017-501CE-NONPROFIT-PZ-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">110 mb</td>
+<td style="text-align: left;">106.6 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2016</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501ce-pz/marts/CORE-2016-501CE-NONPROFIT-PZ-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">103.2 mb</td>
+<td style="text-align: left;">107 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2015</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501ce-pz/marts/CORE-2015-501CE-NONPROFIT-PZ-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">103.4 mb</td>
+<td style="text-align: left;">107.9 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2014</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501ce-pz/marts/CORE-2014-501CE-NONPROFIT-PZ-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">104.3 mb</td>
+<td style="text-align: left;">108 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2013</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501ce-pz/marts/CORE-2013-501CE-NONPROFIT-PZ-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">121.1 mb</td>
+<td style="text-align: left;">108.5 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2012</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501ce-pz/marts/CORE-2012-501CE-NONPROFIT-PZ-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">113.6 mb</td>
+<td style="text-align: left;">101.2 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2011</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501ce-pz/marts/CORE-2011-501CE-NONPROFIT-PZ-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">97.1 mb</td>
+<td style="text-align: left;">62.5 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2010</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501ce-pz/marts/CORE-2010-501CE-NONPROFIT-PZ-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">103.6 mb</td>
+<td style="text-align: left;">68.3 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2009</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501ce-pz/marts/CORE-2009-501CE-NONPROFIT-PZ-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">118.5 mb</td>
+<td style="text-align: left;">69.9 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2008</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501ce-pz/marts/CORE-2008-501CE-NONPROFIT-PZ-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">104.8 mb</td>
+<td style="text-align: left;">69.9 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2007</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501ce-pz/marts/CORE-2007-501CE-NONPROFIT-PZ-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">106.3 mb</td>
+<td style="text-align: left;">70.5 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2006</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501ce-pz/marts/CORE-2006-501CE-NONPROFIT-PZ-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">92.3 mb</td>
+<td style="text-align: left;">68.5 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2005</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501ce-pz/marts/CORE-2005-501CE-NONPROFIT-PZ-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">105.3 mb</td>
+<td style="text-align: left;">67.6 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2004</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501ce-pz/marts/CORE-2004-501CE-NONPROFIT-PZ-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">98.4 mb</td>
+<td style="text-align: left;">68 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2003</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501ce-pz/marts/CORE-2003-501CE-NONPROFIT-PZ-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">91.2 mb</td>
+<td style="text-align: left;">67.4 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2002</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501ce-pz/marts/CORE-2002-501CE-NONPROFIT-PZ-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">89 mb</td>
+<td style="text-align: left;">66.5 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2001</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501ce-pz/marts/CORE-2001-501CE-NONPROFIT-PZ-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">98.3 mb</td>
+<td style="text-align: left;">67.8 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2000</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501ce-pz/marts/CORE-2000-501CE-NONPROFIT-PZ-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">89.9 mb</td>
+<td style="text-align: left;">62.3 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">1999</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501ce-pz/marts/CORE-1999-501CE-NONPROFIT-PZ-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">78.7 mb</td>
+<td style="text-align: left;">63.9 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">1998</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501ce-pz/marts/CORE-1998-501CE-NONPROFIT-PZ-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">89.1 mb</td>
+<td style="text-align: left;">59.7 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">1997</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501ce-pz/marts/CORE-1997-501CE-NONPROFIT-PZ-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">62.9 mb</td>
+<td style="text-align: left;">48.8 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">1996</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501ce-pz/marts/CORE-1996-501CE-NONPROFIT-PZ-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">83.9 mb</td>
+<td style="text-align: left;">67.5 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">1995</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501ce-pz/marts/CORE-1995-501CE-NONPROFIT-PZ-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">86.8 mb</td>
+<td style="text-align: left;">70.9 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">1994</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501ce-pz/marts/CORE-1994-501CE-NONPROFIT-PZ-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">88.7 mb</td>
+<td style="text-align: left;">69.2 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">1993</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501ce-pz/marts/CORE-1993-501CE-NONPROFIT-PZ-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">95.5 mb</td>
+<td style="text-align: left;">69.8 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">1992</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501ce-pz/marts/CORE-1992-501CE-NONPROFIT-PZ-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">101.8 mb</td>
+<td style="text-align: left;">69.3 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">1991</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501ce-pz/marts/CORE-1991-501CE-NONPROFIT-PZ-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">100.3 mb</td>
+<td style="text-align: left;">73.1 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">1990</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501ce-pz/marts/CORE-1990-501CE-NONPROFIT-PZ-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">97.4 mb</td>
+<td style="text-align: left;">71.4 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">1989</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/harmonized/core/501ce-pz/marts/CORE-1989-501CE-NONPROFIT-PZ-HRMN-V1.csv">Download</a></td>
-<td style="text-align: left;">98.7 mb</td>
+<td style="text-align: left;">56 mb</td>
 </tr>
 </tbody>
 </table>
@@ -4922,7 +5006,7 @@ R
 <li><a href="https://nccs.urban.org/nccs/contact/">Contact</a> — questions, corrections, data requests</li>
 </ul>
 <p style="font-size: 0.85em; color: #666; margin-top: 2em;">
-Last verified: 2026-07-25
+Last verified: 2026-12-08
 </p>
 </section>
 
