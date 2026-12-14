@@ -54,6 +54,8 @@ The five scope-file products (501c3 vs. other 501c &times; PC/PZ, plus PF) with 
 
 ::::
 
+**Old and new column names.** One lookup lists each original NCCS column name (files for 1989 to 2011) and each classic `F9_` column name beside the harmonized panel column that holds the same item. Each row gives the years the pairing covers and says how the value changes, if it does. A blank panel name means the panel does not carry that column. For the original NCCS names, NCCS compared the values of each pair in the files. Download the [CSV file](https://nccsdata.s3.us-east-1.amazonaws.com/lookups/core-column-names/latest/core_column_names.csv), the [parquet file](https://nccsdata.s3.us-east-1.amazonaws.com/lookups/core-column-names/latest/core_column_names.parquet) or the [dictionary](https://nccsdata.s3.us-east-1.amazonaws.com/lookups/core-column-names/latest/core_column_names_dictionary.csv).
+
 ## Harmonized panel: which tier?
 
 The harmonized panel is published in three tiers. Most analysts should default to the **merged panel**; the SOI-current and legacy tiers expose the underlying per-pipeline sources for cases where the merged dedup is too aggressive.
