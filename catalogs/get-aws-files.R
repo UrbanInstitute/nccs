@@ -121,6 +121,11 @@ build_bmf_manifest <- function(out_path = "catalogs/AWS-BMF.csv") {
   if (length(parts) == 0) stop("No BMF objects found in any source prefix")
 
   manifest <- data.table::rbindlist(parts, fill = TRUE) |> as.data.frame()
+
+  # unified/bmf/ein-index/ holds thousands of small lookup files for the
+  # website search. The catalog page does not list them.
+  manifest <- manifest[!grepl("/ein-index/", manifest$Key), , drop = FALSE]
+
   manifest <- decorate(manifest, S3_BASE)
 
   # Stable column order

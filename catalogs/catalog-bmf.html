@@ -127,12 +127,15 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="unified-bmf" class="level2">
 <h2 data-anchor-id="unified-bmf">Unified BMF</h2>
-<p>One row per EIN spanning 1989 to present, with the most recent values for each organization. Three columns record where each row came from: <code>first_vintage_ym</code> and <code>last_vintage_ym</code> give the first and last monthly BMF file (year and month) in which the organization appears, and <code>bmf_source</code> says whether the current values came from the modern monthly files or the pre-2023 legacy files. This is the primary product for longitudinal analysis and as a sampling frame. <strong>3,698,197 unique EINs</strong>, built from 121 source files (86 legacy, 35 current-monthly) spanning 1989–2026 (build of 2026-09-15).</p>
+<p>One row per EIN spanning 1989 to present, with the most recent values for each organization. Three columns record where each row came from: <code>first_vintage_ym</code> and <code>last_vintage_ym</code> give the first and last monthly BMF file (year and month) in which the organization appears, and <code>bmf_source</code> says whether the current values came from the modern monthly files or the pre-2023 legacy files. This is the primary product for longitudinal analysis and as a sampling frame. <strong>3,749,519 unique EINs</strong>, built from 123 source files (86 legacy, 37 current-monthly) covering 1989 to 2026 (build of 2026-12-08).</p>
 <p>The join key is <code>ein</code> (<code>XX-XXXXXXX</code>), unchanged. The Unified BMF additionally carries two coercion-safe renderings of the same key (<a href="https://github.com/UrbanInstitute/nccs-contracts/blob/main/decisions/0036-ein-coercion-safety-additive-columns.md">ADR 0036</a>): <strong><code>ein_prefixed</code></strong> (<code>ein-XX-XXXXXXX</code>, lowercase — provably text, recommended for new joins) and <strong><code>EIN2</code></strong> (<code>EIN-XX-XXXXXXX</code>, uppercase — a legacy-compatibility alias for merges written against the older Unified BMF / harmonized CORE format). Use whichever fits your existing code; all renderings are bijective with the same underlying 9-digit EIN.</p>
 <blockquote class="blockquote">
 <p><strong>Renamed from “Master BMF” (2026-07-01).</strong> This product was briefly published as “Master BMF”; it has been renamed back to <strong>Unified BMF</strong>, restoring the name the research community originally knew it by (<a href="https://github.com/UrbanInstitute/nccs-contracts/blob/main/decisions/0037-master-bmf-rename-unified-supersession-provenance.md">ADR 0037</a>). This is a <strong>non-silent supersession</strong>: the prior <code>s3://nccsdata/master/bmf/</code> path stays live and reachable through <strong>2026-09-28</strong> (a 90-day window), after which it moves to a retained, citable archive — it is never deleted. If you bookmarked or scripted against the old path, re-pin to <code>s3://nccsdata/unified/bmf/</code> before the cutover.</p>
 </blockquote>
 <p>The <strong>geocoded</strong> variant is the recommended default — it carries the same row schema as the plain file plus lat/lon joined against a deduplicated address table. The geocoded extension and its per-state marts completed the same rename (2026-07-02, <a href="https://github.com/UrbanInstitute/nccs-contracts/blob/main/decisions/0039-unified-bmf-geocoded-extension-rename.md">ADR 0039</a>): they are now the <strong>geocoded Unified BMF</strong> at <code>geocoding/unified-bmf/</code> and <code>unified/bmf/state_marts/</code>. As of the 2026-07 rebuild, both artifacts also publish permanent per-build vintages (<code>v{YYYY_MM}/</code>) plus a stable <strong><code>latest/</code></strong> folder that always serves the newest build (<a href="https://github.com/UrbanInstitute/nccs-contracts/blob/main/decisions/0042-vintage-retention-latest-convention.md">ADR 0042</a>) — link <code>latest/</code> for always-current, cite <code>v*/</code> for reproducibility. The 2026-07 rebuild also recovered street addresses from the 2009-2022 legacy vintages, lifting geocoded coverage from 59.9% to <strong>82.7%</strong> of organizations.</p>
+<blockquote class="blockquote">
+<p><strong>December 2026 build: six new columns, and blank coordinates for unmatched addresses.</strong> The Unified BMF now says whether an organization is operating, supporting or mutual benefit (<code>nccs_org_role</code>), its legal type (<code>nccs_org_legal_type</code>) and its field of work (<code>nccs_org_field</code>). Each has a matching column with the value in words. They replace the level 1, 2 and 3 columns of the older NCCS files. If you downloaded the plain file from <code>unified/bmf/latest/</code> between 2026-09-15 and 2026-12-08, download it again. In the geocoded files, an address that the geocoder could not match now has blank coordinates, not latitude 0 and longitude 0. Details: <a href="https://github.com/UrbanInstitute/nccs-contracts/blob/main/governance/release-notes/bmf-2026-12.md">release note</a>.</p>
+</blockquote>
 <blockquote class="blockquote">
 <p><strong>NTEE-V2 codes corrected (2026-09-15).</strong> The <code>nteev2_code</code> and <code>nteev2</code> columns were wrong for about 8.5% of rows: organization-type codes 01-19 were repeated in the activity slot (<code>B11</code> published as <code>EDU-B11-MS</code> instead of <code>EDU-B00-MS</code>). A second set of rows carried stale values from monthly files that predated the June 2026 NTEE cleaner fix. Both are corrected in place in this build, in every per-month and legacy file, the state marts, and the NTEE-resolved crosswalk; no columns or rows were added or removed. If you group by <code>nteev2_code</code> or <code>nteev2</code>, re-pull. Details: <a href="./changelog/">changelog</a> and <a href="https://github.com/UrbanInstitute/nccs-contracts/blob/main/decisions/0048-nteev2-specialty-code-x00-rule.md">ADR 0048</a>. Defect identified by Jesse Lecy (Nonprofit Open Data Collective).</p>
 </blockquote>
@@ -154,14 +157,14 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/geocoding/unified-bmf/latest/bmf_unified_geocoded.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/geocoding/unified-bmf/latest/bmf_unified_geocoded_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/geocoding/unified-bmf/latest/bmf_unified_geocoded_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">3592.97 mb</td>
+<td style="text-align: left;">3837.02 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Unified BMF</td>
-<td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/unified/bmf/bmf_unified.csv">Download</a></td>
-<td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/unified/bmf/bmf_unified_data_dictionary.csv">Dictionary</a></td>
-<td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/unified/bmf/bmf_unified_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">3072.40 mb</td>
+<td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/unified/bmf/latest/bmf_unified.csv">Download</a></td>
+<td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/unified/bmf/latest/bmf_unified_data_dictionary.csv">Dictionary</a></td>
+<td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/unified/bmf/latest/bmf_unified_quality_report.html">Quality report</a></td>
+<td style="text-align: left;">3307.65 mb</td>
 </tr>
 </tbody>
 </table>
@@ -169,7 +172,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <section id="download-by-stateterritory" class="level3">
 <h3 data-anchor-id="download-by-stateterritory">Download by State/Territory</h3>
-<p>For users who only need a single state, the geocoded Unified BMF is also published as per-state marts (50 states + DC, U.S. territories, APO/FPO military codes, Compact of Free Association nations, and a <code>ZZ</code> bucket for rows with no resolvable state). Each mart carries lat/lon and shares a schema and dictionary with the geocoded headline file above. The files are named <code>bmf_unified_XX.csv</code>; the same files remain available under the earlier name <code>bmf_master_XX.csv</code> through 2026-12-15, so existing links keep working until then.</p>
+<p>For users who only need a single state, the geocoded Unified BMF is also published as per-state marts (50 states + DC, U.S. territories, APO/FPO military codes, Compact of Free Association nations, and a <code>ZZ</code> bucket for rows with no resolvable state). Each mart carries lat/lon and shares a schema and dictionary with the geocoded headline file above. The files are named <code>bmf_unified_XX.csv</code>. Files with the earlier name <code>bmf_master_XX.csv</code> still hold the September 2026 build, and NCCS no longer updates them.</p>
 <div class="cell">
 <div class="cell-output-display">
 <table class="table caption-top table-sm table-striped small">
@@ -183,317 +186,317 @@ ul.task-list li input[type="checkbox"] {
 <tbody>
 <tr class="odd">
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/unified/bmf/state_marts/csv/bmf_unified_AL.csv">Download</a></td>
-<td style="text-align: left;">48.59 mb</td>
+<td style="text-align: left;">51.93 mb</td>
 <td style="text-align: left;">Alabama</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/unified/bmf/state_marts/csv/bmf_unified_AK.csv">Download</a></td>
-<td style="text-align: left;">10.55 mb</td>
+<td style="text-align: left;">11.22 mb</td>
 <td style="text-align: left;">Alaska</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/unified/bmf/state_marts/csv/bmf_unified_AZ.csv">Download</a></td>
-<td style="text-align: left;">57.43 mb</td>
+<td style="text-align: left;">61.56 mb</td>
 <td style="text-align: left;">Arizona</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/unified/bmf/state_marts/csv/bmf_unified_AR.csv">Download</a></td>
-<td style="text-align: left;">31.39 mb</td>
+<td style="text-align: left;">33.53 mb</td>
 <td style="text-align: left;">Arkansas</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/unified/bmf/state_marts/csv/bmf_unified_CA.csv">Download</a></td>
-<td style="text-align: left;">381.35 mb</td>
+<td style="text-align: left;">407.51 mb</td>
 <td style="text-align: left;">California</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/unified/bmf/state_marts/csv/bmf_unified_CO.csv">Download</a></td>
-<td style="text-align: left;">67.64 mb</td>
+<td style="text-align: left;">72.22 mb</td>
 <td style="text-align: left;">Colorado</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/unified/bmf/state_marts/csv/bmf_unified_CT.csv">Download</a></td>
-<td style="text-align: left;">43.21 mb</td>
+<td style="text-align: left;">46.00 mb</td>
 <td style="text-align: left;">Connecticut</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/unified/bmf/state_marts/csv/bmf_unified_DE.csv">Download</a></td>
-<td style="text-align: left;">17.12 mb</td>
+<td style="text-align: left;">18.44 mb</td>
 <td style="text-align: left;">Delaware</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/unified/bmf/state_marts/csv/bmf_unified_DC.csv">Download</a></td>
-<td style="text-align: left;">33.62 mb</td>
+<td style="text-align: left;">35.84 mb</td>
 <td style="text-align: left;">District of Columbia</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/unified/bmf/state_marts/csv/bmf_unified_FL.csv">Download</a></td>
-<td style="text-align: left;">206.80 mb</td>
+<td style="text-align: left;">221.76 mb</td>
 <td style="text-align: left;">Florida</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/unified/bmf/state_marts/csv/bmf_unified_GA.csv">Download</a></td>
-<td style="text-align: left;">111.33 mb</td>
+<td style="text-align: left;">119.13 mb</td>
 <td style="text-align: left;">Georgia</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/unified/bmf/state_marts/csv/bmf_unified_HI.csv">Download</a></td>
-<td style="text-align: left;">17.11 mb</td>
+<td style="text-align: left;">18.22 mb</td>
 <td style="text-align: left;">Hawaii</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/unified/bmf/state_marts/csv/bmf_unified_ID.csv">Download</a></td>
-<td style="text-align: left;">19.12 mb</td>
+<td style="text-align: left;">20.47 mb</td>
 <td style="text-align: left;">Idaho</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/unified/bmf/state_marts/csv/bmf_unified_IL.csv">Download</a></td>
-<td style="text-align: left;">147.36 mb</td>
+<td style="text-align: left;">156.92 mb</td>
 <td style="text-align: left;">Illinois</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/unified/bmf/state_marts/csv/bmf_unified_IN.csv">Download</a></td>
-<td style="text-align: left;">81.10 mb</td>
+<td style="text-align: left;">86.50 mb</td>
 <td style="text-align: left;">Indiana</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/unified/bmf/state_marts/csv/bmf_unified_IA.csv">Download</a></td>
-<td style="text-align: left;">53.27 mb</td>
+<td style="text-align: left;">56.38 mb</td>
 <td style="text-align: left;">Iowa</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/unified/bmf/state_marts/csv/bmf_unified_KS.csv">Download</a></td>
-<td style="text-align: left;">35.19 mb</td>
+<td style="text-align: left;">37.47 mb</td>
 <td style="text-align: left;">Kansas</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/unified/bmf/state_marts/csv/bmf_unified_KY.csv">Download</a></td>
-<td style="text-align: left;">41.93 mb</td>
+<td style="text-align: left;">44.85 mb</td>
 <td style="text-align: left;">Kentucky</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/unified/bmf/state_marts/csv/bmf_unified_LA.csv">Download</a></td>
-<td style="text-align: left;">46.64 mb</td>
+<td style="text-align: left;">49.95 mb</td>
 <td style="text-align: left;">Louisiana</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/unified/bmf/state_marts/csv/bmf_unified_ME.csv">Download</a></td>
-<td style="text-align: left;">18.43 mb</td>
+<td style="text-align: left;">19.64 mb</td>
 <td style="text-align: left;">Maine</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/unified/bmf/state_marts/csv/bmf_unified_MD.csv">Download</a></td>
-<td style="text-align: left;">80.16 mb</td>
+<td style="text-align: left;">85.58 mb</td>
 <td style="text-align: left;">Maryland</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/unified/bmf/state_marts/csv/bmf_unified_MA.csv">Download</a></td>
-<td style="text-align: left;">81.78 mb</td>
+<td style="text-align: left;">87.24 mb</td>
 <td style="text-align: left;">Massachusetts</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/unified/bmf/state_marts/csv/bmf_unified_MI.csv">Download</a></td>
-<td style="text-align: left;">108.38 mb</td>
+<td style="text-align: left;">115.59 mb</td>
 <td style="text-align: left;">Michigan</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/unified/bmf/state_marts/csv/bmf_unified_MN.csv">Download</a></td>
-<td style="text-align: left;">73.32 mb</td>
+<td style="text-align: left;">78.05 mb</td>
 <td style="text-align: left;">Minnesota</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/unified/bmf/state_marts/csv/bmf_unified_MS.csv">Download</a></td>
-<td style="text-align: left;">29.54 mb</td>
+<td style="text-align: left;">31.49 mb</td>
 <td style="text-align: left;">Mississippi</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/unified/bmf/state_marts/csv/bmf_unified_MO.csv">Download</a></td>
-<td style="text-align: left;">82.09 mb</td>
+<td style="text-align: left;">87.42 mb</td>
 <td style="text-align: left;">Missouri</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/unified/bmf/state_marts/csv/bmf_unified_MT.csv">Download</a></td>
-<td style="text-align: left;">20.45 mb</td>
+<td style="text-align: left;">21.74 mb</td>
 <td style="text-align: left;">Montana</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/unified/bmf/state_marts/csv/bmf_unified_NE.csv">Download</a></td>
-<td style="text-align: left;">26.33 mb</td>
+<td style="text-align: left;">27.96 mb</td>
 <td style="text-align: left;">Nebraska</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/unified/bmf/state_marts/csv/bmf_unified_NV.csv">Download</a></td>
-<td style="text-align: left;">25.17 mb</td>
+<td style="text-align: left;">27.09 mb</td>
 <td style="text-align: left;">Nevada</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/unified/bmf/state_marts/csv/bmf_unified_NH.csv">Download</a></td>
-<td style="text-align: left;">17.10 mb</td>
+<td style="text-align: left;">18.23 mb</td>
 <td style="text-align: left;">New Hampshire</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/unified/bmf/state_marts/csv/bmf_unified_NJ.csv">Download</a></td>
-<td style="text-align: left;">98.23 mb</td>
+<td style="text-align: left;">104.84 mb</td>
 <td style="text-align: left;">New Jersey</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/unified/bmf/state_marts/csv/bmf_unified_NM.csv">Download</a></td>
-<td style="text-align: left;">21.87 mb</td>
+<td style="text-align: left;">23.32 mb</td>
 <td style="text-align: left;">New Mexico</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/unified/bmf/state_marts/csv/bmf_unified_NY.csv">Download</a></td>
-<td style="text-align: left;">217.16 mb</td>
+<td style="text-align: left;">231.58 mb</td>
 <td style="text-align: left;">New York</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/unified/bmf/state_marts/csv/bmf_unified_NC.csv">Download</a></td>
-<td style="text-align: left;">106.57 mb</td>
+<td style="text-align: left;">113.97 mb</td>
 <td style="text-align: left;">North Carolina</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/unified/bmf/state_marts/csv/bmf_unified_ND.csv">Download</a></td>
-<td style="text-align: left;">12.14 mb</td>
+<td style="text-align: left;">13.03 mb</td>
 <td style="text-align: left;">North Dakota</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/unified/bmf/state_marts/csv/bmf_unified_OH.csv">Download</a></td>
-<td style="text-align: left;">142.45 mb</td>
+<td style="text-align: left;">151.71 mb</td>
 <td style="text-align: left;">Ohio</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/unified/bmf/state_marts/csv/bmf_unified_OK.csv">Download</a></td>
-<td style="text-align: left;">42.50 mb</td>
+<td style="text-align: left;">45.37 mb</td>
 <td style="text-align: left;">Oklahoma</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/unified/bmf/state_marts/csv/bmf_unified_OR.csv">Download</a></td>
-<td style="text-align: left;">48.87 mb</td>
+<td style="text-align: left;">52.07 mb</td>
 <td style="text-align: left;">Oregon</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/unified/bmf/state_marts/csv/bmf_unified_PA.csv">Download</a></td>
-<td style="text-align: left;">148.16 mb</td>
+<td style="text-align: left;">157.71 mb</td>
 <td style="text-align: left;">Pennsylvania</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/unified/bmf/state_marts/csv/bmf_unified_RI.csv">Download</a></td>
-<td style="text-align: left;">12.87 mb</td>
+<td style="text-align: left;">13.71 mb</td>
 <td style="text-align: left;">Rhode Island</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/unified/bmf/state_marts/csv/bmf_unified_SC.csv">Download</a></td>
-<td style="text-align: left;">55.09 mb</td>
+<td style="text-align: left;">58.57 mb</td>
 <td style="text-align: left;">South Carolina</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/unified/bmf/state_marts/csv/bmf_unified_SD.csv">Download</a></td>
-<td style="text-align: left;">13.78 mb</td>
+<td style="text-align: left;">14.69 mb</td>
 <td style="text-align: left;">South Dakota</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/unified/bmf/state_marts/csv/bmf_unified_TN.csv">Download</a></td>
-<td style="text-align: left;">70.80 mb</td>
+<td style="text-align: left;">75.67 mb</td>
 <td style="text-align: left;">Tennessee</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/unified/bmf/state_marts/csv/bmf_unified_TX.csv">Download</a></td>
-<td style="text-align: left;">269.01 mb</td>
+<td style="text-align: left;">288.62 mb</td>
 <td style="text-align: left;">Texas</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/unified/bmf/state_marts/csv/bmf_unified_UT.csv">Download</a></td>
-<td style="text-align: left;">23.67 mb</td>
+<td style="text-align: left;">25.43 mb</td>
 <td style="text-align: left;">Utah</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/unified/bmf/state_marts/csv/bmf_unified_VT.csv">Download</a></td>
-<td style="text-align: left;">12.02 mb</td>
+<td style="text-align: left;">12.80 mb</td>
 <td style="text-align: left;">Vermont</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/unified/bmf/state_marts/csv/bmf_unified_VA.csv">Download</a></td>
-<td style="text-align: left;">98.18 mb</td>
+<td style="text-align: left;">104.86 mb</td>
 <td style="text-align: left;">Virginia</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/unified/bmf/state_marts/csv/bmf_unified_WA.csv">Download</a></td>
-<td style="text-align: left;">80.01 mb</td>
+<td style="text-align: left;">85.39 mb</td>
 <td style="text-align: left;">Washington</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/unified/bmf/state_marts/csv/bmf_unified_WV.csv">Download</a></td>
-<td style="text-align: left;">22.96 mb</td>
+<td style="text-align: left;">24.56 mb</td>
 <td style="text-align: left;">West Virginia</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/unified/bmf/state_marts/csv/bmf_unified_WI.csv">Download</a></td>
-<td style="text-align: left;">71.33 mb</td>
+<td style="text-align: left;">75.71 mb</td>
 <td style="text-align: left;">Wisconsin</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/unified/bmf/state_marts/csv/bmf_unified_WY.csv">Download</a></td>
-<td style="text-align: left;">10.62 mb</td>
+<td style="text-align: left;">11.43 mb</td>
 <td style="text-align: left;">Wyoming</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/unified/bmf/state_marts/csv/bmf_unified_AS.csv">Download</a></td>
-<td style="text-align: left;">0.15 mb</td>
+<td style="text-align: left;">0.17 mb</td>
 <td style="text-align: left;">American Samoa</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/unified/bmf/state_marts/csv/bmf_unified_GU.csv">Download</a></td>
-<td style="text-align: left;">0.29 mb</td>
+<td style="text-align: left;">0.32 mb</td>
 <td style="text-align: left;">Guam</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/unified/bmf/state_marts/csv/bmf_unified_MP.csv">Download</a></td>
-<td style="text-align: left;">0.16 mb</td>
+<td style="text-align: left;">0.17 mb</td>
 <td style="text-align: left;">Northern Mariana Islands</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/unified/bmf/state_marts/csv/bmf_unified_PR.csv">Download</a></td>
-<td style="text-align: left;">5.18 mb</td>
+<td style="text-align: left;">5.62 mb</td>
 <td style="text-align: left;">Puerto Rico</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/unified/bmf/state_marts/csv/bmf_unified_VI.csv">Download</a></td>
-<td style="text-align: left;">1.07 mb</td>
+<td style="text-align: left;">1.17 mb</td>
 <td style="text-align: left;">U.S. Virgin Islands</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/unified/bmf/state_marts/csv/bmf_unified_AA.csv">Download</a></td>
-<td style="text-align: left;">18.3 kb</td>
+<td style="text-align: left;">21.9 kb</td>
 <td style="text-align: left;">Armed Forces Americas</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/unified/bmf/state_marts/csv/bmf_unified_AE.csv">Download</a></td>
-<td style="text-align: left;">0.32 mb</td>
+<td style="text-align: left;">0.34 mb</td>
 <td style="text-align: left;">Armed Forces Europe</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/unified/bmf/state_marts/csv/bmf_unified_AP.csv">Download</a></td>
-<td style="text-align: left;">0.23 mb</td>
+<td style="text-align: left;">0.26 mb</td>
 <td style="text-align: left;">Armed Forces Pacific</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/unified/bmf/state_marts/csv/bmf_unified_FM.csv">Download</a></td>
-<td style="text-align: left;">6.7 kb</td>
+<td style="text-align: left;">7.0 kb</td>
 <td style="text-align: left;">Federated States of Micronesia</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/unified/bmf/state_marts/csv/bmf_unified_MH.csv">Download</a></td>
-<td style="text-align: left;">3.8 kb</td>
+<td style="text-align: left;">4.0 kb</td>
 <td style="text-align: left;">Marshall Islands</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/unified/bmf/state_marts/csv/bmf_unified_PW.csv">Download</a></td>
-<td style="text-align: left;">3.4 kb</td>
+<td style="text-align: left;">4.8 kb</td>
 <td style="text-align: left;">Palau</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/unified/bmf/state_marts/csv/bmf_unified_ZZ.csv">Download</a></td>
-<td style="text-align: left;">4.97 mb</td>
+<td style="text-align: left;">5.35 mb</td>
 <td style="text-align: left;">Unknown / unmapped</td>
 </tr>
 </tbody>
@@ -505,8 +508,9 @@ ul.task-list li input[type="checkbox"] {
 <h3 data-anchor-id="access-via-s3">Access via S3</h3>
 <pre><code>s3://nccsdata/geocoding/unified-bmf/latest/  # Geocoded variant (recommended; always the newest build)
 s3://nccsdata/geocoding/unified-bmf/merged/  # Geocoded rolling build
-s3://nccsdata/geocoding/unified-bmf/v2026_09/ # Permanent per-build version (parquet); v2026_07/ remains
-s3://nccsdata/unified/bmf/                   # Plain Unified BMF (bmf_unified.{parquet,csv} + dictionary + quality report + _manifest.json)
+s3://nccsdata/geocoding/unified-bmf/v2026_12/ # Permanent per-build version (parquet); v2026_09/ and v2026_07/ remain
+s3://nccsdata/unified/bmf/latest/            # Plain Unified BMF (always the newest build)
+s3://nccsdata/unified/bmf/v2026_12/          # Plain Unified BMF, permanent copy of this build (parquet)
 s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_unified_XX.csv)</code></pre>
 <br>
 <hr>
@@ -536,12 +540,30 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">2026</td>
+<td style="text-align: left;">12</td>
+<td style="text-align: left;">Transformed</td>
+<td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf/2026_12/bmf_2026_12_processed.csv">Download</a></td>
+<td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf/2026_12/bmf_2026_12_data_dictionary.csv">Dictionary</a></td>
+<td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_2026_12_quality_report.html">Quality report</a></td>
+<td style="text-align: left;">1801.25 mb</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2026</td>
+<td style="text-align: left;">11</td>
+<td style="text-align: left;">Transformed</td>
+<td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf/2026_11/bmf_2026_11_processed.csv">Download</a></td>
+<td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf/2026_11/bmf_2026_11_data_dictionary.csv">Dictionary</a></td>
+<td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_2026_11_quality_report.html">Quality report</a></td>
+<td style="text-align: left;">1793.51 mb</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2026</td>
 <td style="text-align: left;">07</td>
 <td style="text-align: left;">Transformed</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf/2026_07/bmf_2026_07_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf/2026_07/bmf_2026_07_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_2026_07_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">1792.87 mb</td>
+<td style="text-align: left;">1792.94 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2026</td>
@@ -550,7 +572,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf/2026_06/bmf_2026_06_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf/2026_06/bmf_2026_06_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_2026_06_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">1785.25 mb</td>
+<td style="text-align: left;">1785.32 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2026</td>
@@ -559,25 +581,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf/2026_05/bmf_2026_05_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf/2026_05/bmf_2026_05_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_2026_05_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">1773.08 mb</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">2026</td>
-<td style="text-align: left;">03</td>
-<td style="text-align: left;">Transformed</td>
-<td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf/2026_03/bmf_2026_03_processed.csv">Download</a></td>
-<td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf/2026_03/bmf_2026_03_data_dictionary.csv">Dictionary</a></td>
-<td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_2026_03_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">1758.79 mb</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">2026</td>
-<td style="text-align: left;">01</td>
-<td style="text-align: left;">Transformed</td>
-<td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf/2026_01/bmf_2026_01_processed.csv">Download</a></td>
-<td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf/2026_01/bmf_2026_01_data_dictionary.csv">Dictionary</a></td>
-<td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_2026_01_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">1749.98 mb</td>
+<td style="text-align: left;">1773.15 mb</td>
 </tr>
 </tbody>
 </table>
@@ -608,12 +612,30 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">2026</td>
+<td style="text-align: left;">12</td>
+<td style="text-align: left;">Transformed</td>
+<td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf/2026_12/bmf_2026_12_processed.csv">Download</a></td>
+<td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf/2026_12/bmf_2026_12_data_dictionary.csv">Dictionary</a></td>
+<td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_2026_12_quality_report.html">Quality report</a></td>
+<td style="text-align: left;">1801.25 mb</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2026</td>
+<td style="text-align: left;">11</td>
+<td style="text-align: left;">Transformed</td>
+<td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf/2026_11/bmf_2026_11_processed.csv">Download</a></td>
+<td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf/2026_11/bmf_2026_11_data_dictionary.csv">Dictionary</a></td>
+<td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_2026_11_quality_report.html">Quality report</a></td>
+<td style="text-align: left;">1793.51 mb</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2026</td>
 <td style="text-align: left;">07</td>
 <td style="text-align: left;">Transformed</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf/2026_07/bmf_2026_07_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf/2026_07/bmf_2026_07_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_2026_07_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">1792.87 mb</td>
+<td style="text-align: left;">1792.94 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2026</td>
@@ -622,7 +644,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf/2026_06/bmf_2026_06_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf/2026_06/bmf_2026_06_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_2026_06_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">1785.25 mb</td>
+<td style="text-align: left;">1785.32 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2026</td>
@@ -631,7 +653,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf/2026_05/bmf_2026_05_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf/2026_05/bmf_2026_05_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_2026_05_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">1773.08 mb</td>
+<td style="text-align: left;">1773.15 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2026</td>
@@ -640,7 +662,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf/2026_03/bmf_2026_03_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf/2026_03/bmf_2026_03_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_2026_03_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">1758.79 mb</td>
+<td style="text-align: left;">1758.85 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2026</td>
@@ -649,7 +671,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf/2026_01/bmf_2026_01_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf/2026_01/bmf_2026_01_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_2026_01_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">1749.98 mb</td>
+<td style="text-align: left;">1750.04 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2025</td>
@@ -658,7 +680,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf/2025_12/bmf_2025_12_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf/2025_12/bmf_2025_12_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_2025_12_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">1748.18 mb</td>
+<td style="text-align: left;">1748.24 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2025</td>
@@ -667,7 +689,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf/2025_11/bmf_2025_11_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf/2025_11/bmf_2025_11_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_2025_11_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">1726.63 mb</td>
+<td style="text-align: left;">1726.69 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2025</td>
@@ -676,7 +698,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf/2025_10/bmf_2025_10_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf/2025_10/bmf_2025_10_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_2025_10_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">1726.63 mb</td>
+<td style="text-align: left;">1726.69 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2025</td>
@@ -685,7 +707,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf/2025_09/bmf_2025_09_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf/2025_09/bmf_2025_09_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_2025_09_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">1712.87 mb</td>
+<td style="text-align: left;">1712.93 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2025</td>
@@ -694,7 +716,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf/2025_08/bmf_2025_08_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf/2025_08/bmf_2025_08_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_2025_08_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">1738.70 mb</td>
+<td style="text-align: left;">1738.76 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2025</td>
@@ -703,7 +725,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf/2025_07/bmf_2025_07_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf/2025_07/bmf_2025_07_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_2025_07_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">1730.48 mb</td>
+<td style="text-align: left;">1730.54 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2025</td>
@@ -712,7 +734,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf/2025_06/bmf_2025_06_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf/2025_06/bmf_2025_06_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_2025_06_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">1726.60 mb</td>
+<td style="text-align: left;">1726.66 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2025</td>
@@ -721,7 +743,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf/2025_05/bmf_2025_05_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf/2025_05/bmf_2025_05_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_2025_05_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">1724.62 mb</td>
+<td style="text-align: left;">1724.68 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2025</td>
@@ -730,7 +752,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf/2025_04/bmf_2025_04_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf/2025_04/bmf_2025_04_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_2025_04_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">1717.20 mb</td>
+<td style="text-align: left;">1717.26 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2025</td>
@@ -739,7 +761,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf/2025_03/bmf_2025_03_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf/2025_03/bmf_2025_03_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_2025_03_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">1717.35 mb</td>
+<td style="text-align: left;">1717.41 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2025</td>
@@ -748,7 +770,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf/2025_02/bmf_2025_02_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf/2025_02/bmf_2025_02_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_2025_02_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">1709.74 mb</td>
+<td style="text-align: left;">1709.80 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2025</td>
@@ -757,7 +779,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf/2025_01/bmf_2025_01_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf/2025_01/bmf_2025_01_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_2025_01_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">1709.74 mb</td>
+<td style="text-align: left;">1709.80 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2024</td>
@@ -766,7 +788,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf/2024_12/bmf_2024_12_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf/2024_12/bmf_2024_12_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_2024_12_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">1707.43 mb</td>
+<td style="text-align: left;">1707.49 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2024</td>
@@ -775,7 +797,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf/2024_11/bmf_2024_11_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf/2024_11/bmf_2024_11_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_2024_11_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">1702.15 mb</td>
+<td style="text-align: left;">1702.20 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2024</td>
@@ -784,7 +806,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf/2024_10/bmf_2024_10_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf/2024_10/bmf_2024_10_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_2024_10_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">1693.72 mb</td>
+<td style="text-align: left;">1693.77 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2024</td>
@@ -793,7 +815,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf/2024_09/bmf_2024_09_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf/2024_09/bmf_2024_09_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_2024_09_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">1689.28 mb</td>
+<td style="text-align: left;">1689.33 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2024</td>
@@ -802,7 +824,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf/2024_08/bmf_2024_08_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf/2024_08/bmf_2024_08_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_2024_08_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">1722.92 mb</td>
+<td style="text-align: left;">1722.97 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2024</td>
@@ -811,7 +833,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf/2024_07/bmf_2024_07_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf/2024_07/bmf_2024_07_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_2024_07_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">1714.62 mb</td>
+<td style="text-align: left;">1714.67 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2024</td>
@@ -820,7 +842,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf/2024_06/bmf_2024_06_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf/2024_06/bmf_2024_06_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_2024_06_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">1707.99 mb</td>
+<td style="text-align: left;">1708.05 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2024</td>
@@ -829,7 +851,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf/2024_04/bmf_2024_04_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf/2024_04/bmf_2024_04_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_2024_04_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">1694.73 mb</td>
+<td style="text-align: left;">1694.78 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2024</td>
@@ -838,7 +860,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf/2024_03/bmf_2024_03_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf/2024_03/bmf_2024_03_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_2024_03_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">1696.75 mb</td>
+<td style="text-align: left;">1696.80 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2024</td>
@@ -847,7 +869,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf/2024_02/bmf_2024_02_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf/2024_02/bmf_2024_02_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_2024_02_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">1690.77 mb</td>
+<td style="text-align: left;">1690.82 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2024</td>
@@ -856,7 +878,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf/2024_01/bmf_2024_01_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf/2024_01/bmf_2024_01_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_2024_01_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">1690.77 mb</td>
+<td style="text-align: left;">1690.82 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2023</td>
@@ -865,7 +887,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf/2023_12/bmf_2023_12_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf/2023_12/bmf_2023_12_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_2023_12_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">1689.08 mb</td>
+<td style="text-align: left;">1689.13 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2023</td>
@@ -874,7 +896,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf/2023_11/bmf_2023_11_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf/2023_11/bmf_2023_11_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_2023_11_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">1684.71 mb</td>
+<td style="text-align: left;">1684.76 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2023</td>
@@ -883,7 +905,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf/2023_10/bmf_2023_10_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf/2023_10/bmf_2023_10_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_2023_10_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">1677.89 mb</td>
+<td style="text-align: left;">1677.94 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2023</td>
@@ -892,7 +914,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf/2023_09/bmf_2023_09_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf/2023_09/bmf_2023_09_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_2023_09_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">1673.50 mb</td>
+<td style="text-align: left;">1673.55 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2023</td>
@@ -901,7 +923,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf/2023_08/bmf_2023_08_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf/2023_08/bmf_2023_08_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_2023_08_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">1287.22 mb</td>
+<td style="text-align: left;">1287.25 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2023</td>
@@ -910,7 +932,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf/2023_07/bmf_2023_07_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf/2023_07/bmf_2023_07_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_2023_07_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">1699.59 mb</td>
+<td style="text-align: left;">1699.64 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2023</td>
@@ -919,7 +941,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf/2023_06/bmf_2023_06_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf/2023_06/bmf_2023_06_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_2023_06_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">1666.29 mb</td>
+<td style="text-align: left;">1666.34 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2022</td>
@@ -928,7 +950,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2022_08/bmf_legacy_2022_08_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2022_08/bmf_legacy_2022_08_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_legacy_2022_08_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">962.33 mb</td>
+<td style="text-align: left;">962.34 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2022</td>
@@ -937,7 +959,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2022_01/bmf_legacy_2022_01_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2022_01/bmf_legacy_2022_01_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_legacy_2022_01_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">959.42 mb</td>
+<td style="text-align: left;">959.43 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2020</td>
@@ -946,7 +968,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2020_04/bmf_legacy_2020_04_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2020_04/bmf_legacy_2020_04_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_legacy_2020_04_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">946.23 mb</td>
+<td style="text-align: left;">946.24 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2019</td>
@@ -964,7 +986,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2018_12/bmf_legacy_2018_12_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2018_12/bmf_legacy_2018_12_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_legacy_2018_12_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">832.16 mb</td>
+<td style="text-align: left;">832.15 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2016</td>
@@ -973,7 +995,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2016_08/bmf_legacy_2016_08_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2016_08/bmf_legacy_2016_08_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_legacy_2016_08_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">984.56 mb</td>
+<td style="text-align: left;">984.55 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2016</td>
@@ -991,7 +1013,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2016_03/bmf_legacy_2016_03_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2016_03/bmf_legacy_2016_03_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_legacy_2016_03_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">976.25 mb</td>
+<td style="text-align: left;">976.24 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2016</td>
@@ -1000,7 +1022,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2016_02/bmf_legacy_2016_02_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2016_02/bmf_legacy_2016_02_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_legacy_2016_02_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">972.31 mb</td>
+<td style="text-align: left;">972.30 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2015</td>
@@ -1009,7 +1031,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2015_12/bmf_legacy_2015_12_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2015_12/bmf_legacy_2015_12_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_legacy_2015_12_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">964.13 mb</td>
+<td style="text-align: left;">964.12 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2015</td>
@@ -1027,7 +1049,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2015_09/bmf_legacy_2015_09_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2015_09/bmf_legacy_2015_09_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_legacy_2015_09_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">953.96 mb</td>
+<td style="text-align: left;">953.95 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2015</td>
@@ -1036,7 +1058,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2015_07/bmf_legacy_2015_07_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2015_07/bmf_legacy_2015_07_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_legacy_2015_07_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">960.62 mb</td>
+<td style="text-align: left;">960.61 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2015</td>
@@ -1045,7 +1067,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2015_05/bmf_legacy_2015_05_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2015_05/bmf_legacy_2015_05_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_legacy_2015_05_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">952.85 mb</td>
+<td style="text-align: left;">952.84 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2015</td>
@@ -1054,7 +1076,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2015_04/bmf_legacy_2015_04_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2015_04/bmf_legacy_2015_04_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_legacy_2015_04_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">947.54 mb</td>
+<td style="text-align: left;">947.53 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2015</td>
@@ -1063,7 +1085,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2015_02/bmf_legacy_2015_02_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2015_02/bmf_legacy_2015_02_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_legacy_2015_02_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">938.79 mb</td>
+<td style="text-align: left;">938.78 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2014</td>
@@ -1072,7 +1094,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2014_12/bmf_legacy_2014_12_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2014_12/bmf_legacy_2014_12_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_legacy_2014_12_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">931.07 mb</td>
+<td style="text-align: left;">931.06 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2014</td>
@@ -1081,7 +1103,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2014_11/bmf_legacy_2014_11_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2014_11/bmf_legacy_2014_11_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_legacy_2014_11_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">926.00 mb</td>
+<td style="text-align: left;">925.99 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2014</td>
@@ -1090,7 +1112,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2014_09/bmf_legacy_2014_09_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2014_09/bmf_legacy_2014_09_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_legacy_2014_09_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">907.74 mb</td>
+<td style="text-align: left;">907.73 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2014</td>
@@ -1099,7 +1121,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2014_06/bmf_legacy_2014_06_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2014_06/bmf_legacy_2014_06_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_legacy_2014_06_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">890.76 mb</td>
+<td style="text-align: left;">890.75 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2014</td>
@@ -1108,7 +1130,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2014_04/bmf_legacy_2014_04_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2014_04/bmf_legacy_2014_04_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_legacy_2014_04_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">887.50 mb</td>
+<td style="text-align: left;">887.49 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2014</td>
@@ -1117,7 +1139,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2014_02/bmf_legacy_2014_02_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2014_02/bmf_legacy_2014_02_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_legacy_2014_02_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">812.22 mb</td>
+<td style="text-align: left;">812.21 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2013</td>
@@ -1126,7 +1148,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2013_12/bmf_legacy_2013_12_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2013_12/bmf_legacy_2013_12_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_legacy_2013_12_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">809.03 mb</td>
+<td style="text-align: left;">809.01 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2013</td>
@@ -1135,7 +1157,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2013_10/bmf_legacy_2013_10_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2013_10/bmf_legacy_2013_10_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_legacy_2013_10_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">807.53 mb</td>
+<td style="text-align: left;">807.51 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2013</td>
@@ -1144,7 +1166,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2013_09/bmf_legacy_2013_09_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2013_09/bmf_legacy_2013_09_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_legacy_2013_09_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">806.85 mb</td>
+<td style="text-align: left;">806.84 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2013</td>
@@ -1153,7 +1175,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2013_08/bmf_legacy_2013_08_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2013_08/bmf_legacy_2013_08_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_legacy_2013_08_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">805.96 mb</td>
+<td style="text-align: left;">805.95 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2013</td>
@@ -1162,7 +1184,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2013_07/bmf_legacy_2013_07_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2013_07/bmf_legacy_2013_07_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_legacy_2013_07_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">818.10 mb</td>
+<td style="text-align: left;">818.09 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2013</td>
@@ -1171,7 +1193,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2013_06/bmf_legacy_2013_06_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2013_06/bmf_legacy_2013_06_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_legacy_2013_06_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">816.44 mb</td>
+<td style="text-align: left;">816.43 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2013</td>
@@ -1180,7 +1202,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2013_05/bmf_legacy_2013_05_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2013_05/bmf_legacy_2013_05_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_legacy_2013_05_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">816.82 mb</td>
+<td style="text-align: left;">816.81 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2013</td>
@@ -1189,7 +1211,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2013_04/bmf_legacy_2013_04_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2013_04/bmf_legacy_2013_04_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_legacy_2013_04_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">816.23 mb</td>
+<td style="text-align: left;">816.22 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2013</td>
@@ -1198,7 +1220,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2013_03/bmf_legacy_2013_03_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2013_03/bmf_legacy_2013_03_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_legacy_2013_03_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">813.69 mb</td>
+<td style="text-align: left;">813.68 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2013</td>
@@ -1207,7 +1229,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2013_02/bmf_legacy_2013_02_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2013_02/bmf_legacy_2013_02_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_legacy_2013_02_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">824.70 mb</td>
+<td style="text-align: left;">824.69 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2012</td>
@@ -1216,7 +1238,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2012_12/bmf_legacy_2012_12_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2012_12/bmf_legacy_2012_12_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_legacy_2012_12_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">834.50 mb</td>
+<td style="text-align: left;">834.49 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2012</td>
@@ -1225,7 +1247,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2012_11/bmf_legacy_2012_11_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2012_11/bmf_legacy_2012_11_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_legacy_2012_11_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">833.08 mb</td>
+<td style="text-align: left;">833.07 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2012</td>
@@ -1234,7 +1256,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2012_10/bmf_legacy_2012_10_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2012_10/bmf_legacy_2012_10_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_legacy_2012_10_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">832.61 mb</td>
+<td style="text-align: left;">832.60 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2012</td>
@@ -1243,7 +1265,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2012_08/bmf_legacy_2012_08_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2012_08/bmf_legacy_2012_08_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_legacy_2012_08_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">831.65 mb</td>
+<td style="text-align: left;">831.64 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2012</td>
@@ -1252,7 +1274,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2012_07/bmf_legacy_2012_07_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2012_07/bmf_legacy_2012_07_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_legacy_2012_07_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">830.82 mb</td>
+<td style="text-align: left;">830.81 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2012</td>
@@ -1261,7 +1283,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2012_06/bmf_legacy_2012_06_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2012_06/bmf_legacy_2012_06_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_legacy_2012_06_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">832.90 mb</td>
+<td style="text-align: left;">832.89 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2012</td>
@@ -1270,7 +1292,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2012_04/bmf_legacy_2012_04_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2012_04/bmf_legacy_2012_04_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_legacy_2012_04_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">826.82 mb</td>
+<td style="text-align: left;">826.81 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2012</td>
@@ -1279,7 +1301,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2012_03/bmf_legacy_2012_03_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2012_03/bmf_legacy_2012_03_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_legacy_2012_03_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">827.88 mb</td>
+<td style="text-align: left;">827.87 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2012</td>
@@ -1288,7 +1310,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2012_02/bmf_legacy_2012_02_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2012_02/bmf_legacy_2012_02_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_legacy_2012_02_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">821.61 mb</td>
+<td style="text-align: left;">821.60 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2011</td>
@@ -1297,7 +1319,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2011_12/bmf_legacy_2011_12_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2011_12/bmf_legacy_2011_12_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_legacy_2011_12_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">841.37 mb</td>
+<td style="text-align: left;">841.36 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2011</td>
@@ -1306,7 +1328,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2011_11/bmf_legacy_2011_11_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2011_11/bmf_legacy_2011_11_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_legacy_2011_11_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">840.45 mb</td>
+<td style="text-align: left;">840.44 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2011</td>
@@ -1315,7 +1337,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2011_10/bmf_legacy_2011_10_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2011_10/bmf_legacy_2011_10_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_legacy_2011_10_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">838.41 mb</td>
+<td style="text-align: left;">838.40 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2011</td>
@@ -1333,7 +1355,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2011_08/bmf_legacy_2011_08_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2011_08/bmf_legacy_2011_08_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_legacy_2011_08_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">837.24 mb</td>
+<td style="text-align: left;">837.23 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2011</td>
@@ -1351,7 +1373,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2011_06/bmf_legacy_2011_06_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2011_06/bmf_legacy_2011_06_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_legacy_2011_06_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">912.16 mb</td>
+<td style="text-align: left;">912.15 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2010</td>
@@ -1396,7 +1418,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2010_04/bmf_legacy_2010_04_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2010_04/bmf_legacy_2010_04_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_legacy_2010_04_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">916.58 mb</td>
+<td style="text-align: left;">916.57 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2010</td>
@@ -1423,7 +1445,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2009_07/bmf_legacy_2009_07_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2009_07/bmf_legacy_2009_07_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_legacy_2009_07_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">702.81 mb</td>
+<td style="text-align: left;">702.80 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2009</td>
@@ -1432,7 +1454,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2009_04/bmf_legacy_2009_04_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2009_04/bmf_legacy_2009_04_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_legacy_2009_04_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">695.65 mb</td>
+<td style="text-align: left;">695.64 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2009</td>
@@ -1459,7 +1481,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2008_10/bmf_legacy_2008_10_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2008_10/bmf_legacy_2008_10_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_legacy_2008_10_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">683.85 mb</td>
+<td style="text-align: left;">683.84 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2008</td>
@@ -1468,7 +1490,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2008_06/bmf_legacy_2008_06_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2008_06/bmf_legacy_2008_06_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_legacy_2008_06_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">675.25 mb</td>
+<td style="text-align: left;">675.24 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2008</td>
@@ -1477,7 +1499,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2008_04/bmf_legacy_2008_04_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2008_04/bmf_legacy_2008_04_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_legacy_2008_04_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">661.53 mb</td>
+<td style="text-align: left;">661.52 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2008</td>
@@ -1486,7 +1508,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2008_01/bmf_legacy_2008_01_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2008_01/bmf_legacy_2008_01_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_legacy_2008_01_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">659.96 mb</td>
+<td style="text-align: left;">659.94 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2007</td>
@@ -1495,7 +1517,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2007_09/bmf_legacy_2007_09_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2007_09/bmf_legacy_2007_09_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_legacy_2007_09_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">667.51 mb</td>
+<td style="text-align: left;">667.50 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2007</td>
@@ -1504,7 +1526,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2007_04/bmf_legacy_2007_04_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2007_04/bmf_legacy_2007_04_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_legacy_2007_04_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">665.77 mb</td>
+<td style="text-align: left;">665.75 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2007</td>
@@ -1594,7 +1616,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2003_07/bmf_legacy_2003_07_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2003_07/bmf_legacy_2003_07_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_legacy_2003_07_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">576.60 mb</td>
+<td style="text-align: left;">576.61 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2003</td>
@@ -1612,7 +1634,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2002_07/bmf_legacy_2002_07_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2002_07/bmf_legacy_2002_07_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_legacy_2002_07_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">556.01 mb</td>
+<td style="text-align: left;">556.02 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2002</td>
@@ -1630,7 +1652,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2001_07/bmf_legacy_2001_07_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2001_07/bmf_legacy_2001_07_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_legacy_2001_07_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">528.24 mb</td>
+<td style="text-align: left;">528.25 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2000</td>
@@ -1639,7 +1661,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2000_05/bmf_legacy_2000_05_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/2000_05/bmf_legacy_2000_05_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_legacy_2000_05_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">507.97 mb</td>
+<td style="text-align: left;">507.98 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">1999</td>
@@ -1657,7 +1679,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/1998_09/bmf_legacy_1998_09_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/1998_09/bmf_legacy_1998_09_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_legacy_1998_09_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">498.13 mb</td>
+<td style="text-align: left;">498.14 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">1997</td>
@@ -1675,7 +1697,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/1996_06/bmf_legacy_1996_06_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/1996_06/bmf_legacy_1996_06_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_legacy_1996_06_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">463.80 mb</td>
+<td style="text-align: left;">463.81 mb</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">1995</td>
@@ -1684,7 +1706,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/1995_08/bmf_legacy_1995_08_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/1995_08/bmf_legacy_1995_08_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_legacy_1995_08_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">442.06 mb</td>
+<td style="text-align: left;">442.07 mb</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">1989</td>
@@ -1693,7 +1715,7 @@ s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_uni
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/1989_06/bmf_legacy_1989_06_processed.csv">Download</a></td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/processed/bmf-legacy/1989_06/bmf_legacy_1989_06_data_dictionary.csv">Dictionary</a></td>
 <td style="text-align: left;"><a href="https://urbaninstitute.github.io/nccs-data-bmf/quality-reports/bmf_legacy_1989_06_quality_report.html">Quality report</a></td>
-<td style="text-align: left;">250.16 mb</td>
+<td style="text-align: left;">250.18 mb</td>
 </tr>
 </tbody>
 </table>
@@ -1954,7 +1976,7 @@ s3://nccsdata/crosswalks/cbsa/                # CBSA crosswalk (.csv + .parquet 
 <section id="ntee-resolved-crosswalk" class="level2">
 <h2 data-anchor-id="ntee-resolved-crosswalk">NTEE-Resolved Crosswalk</h2>
 <p>A per-EIN NTEE classification <strong>recovered across every vintage</strong> of both BMF pipelines (the current monthly file and the legacy 501CX archive). The Unified BMF carries each organization’s NTEE <em>as reported in its most-recent vintage</em> — which silently discards a known older code when the newest one is blank. The IRS sometimes nulls an organization’s <code>NTEE_CD</code> at source: <strong>Carnegie Mellon (EIN 25-0969449)</strong> is blank in the current BMF but was coded <code>B43</code> (University) in the legacy vintages. No cleaner can classify a null; only a cross-vintage lookup can recover it.</p>
-<p>This crosswalk does that recovery. It aggregates the verbatim raw NTEE code per EIN across all 114 vintages, cleans the distinct codes once with the current NTEE transform, and exposes the full history so <strong>you pick the resolution rule that fits your use</strong> — it takes no opinionated single pick (per <a href="https://github.com/UrbanInstitute/nccs-contracts/blob/main/decisions/0016-no-canonical-cross-dataset-merge.md">ADR 0016</a>, consumer-composes). It is <strong>not</strong> a column on the Unified BMF: <strong>join it onto the BMF or CORE by <code>ein</code></strong> (<code>XX-XXXXXXX</code>) and apply the rule you want.</p>
+<p>This crosswalk does that recovery. It aggregates the verbatim raw NTEE code per EIN across all monthly files, cleans the distinct codes once with the current NTEE transform, and exposes the full history so <strong>you pick the resolution rule that fits your use</strong>: it takes no opinionated single pick (per <a href="https://github.com/UrbanInstitute/nccs-contracts/blob/main/decisions/0016-no-canonical-cross-dataset-merge.md">ADR 0016</a>, consumer-composes). It is <strong>not</strong> a column on the Unified BMF: <strong>join it onto the BMF or CORE by <code>ein</code></strong> (<code>XX-XXXXXXX</code>) and apply the rule you want.</p>
 <p><strong>The four resolution views</strong> (each EIN carries all of them):</p>
 <ul>
 <li><strong><code>ntee_current</code></strong> — the code in the latest <em>current</em> vintage. May be <code>NA</code> by design — this is the IRS’s current answer (CMU’s state today).</li>
@@ -1963,7 +1985,7 @@ s3://nccsdata/crosswalks/cbsa/                # CBSA crosswalk (.csv + .parquet 
 <li><strong><code>ntee_code_distribution</code></strong> — the full per-code history as JSON, for your own custom rule.</li>
 </ul>
 <p>Each of the first three carries <code>_subsector</code> (NTEEv2 subsector, e.g.&nbsp;<code>UNI</code>/<code>HOS</code>/<code>EDU</code>) and <code>_nteev2</code> (full NTEEv2 code) derivatives, plus <code>n_distinct_codes</code>, <code>n_vintages_with_ntee</code>, and <code>ntee_agreement</code> (<code>single</code>/<code>unanimous</code>/<code>mixed</code>) as a confidence signal. To filter for universities, for example, use <code>ntee_most_recent_subsector == 'UNI'</code> — not a substring guess.</p>
-<p><strong>Scale &amp; recovery.</strong> 3,624,536 EINs (one row per EIN with an NTEE in ≥1 vintage; 2026-09-15 build). Of <strong>2,039,980</strong> EINs whose <code>ntee_current</code> is null/blank, <strong>all</strong> recover a usable code via <code>ntee_most_recent</code>. Agreement across vintages: unanimous 71.7% / mixed 21.5% / single 6.8%.</p>
+<p><strong>Scale &amp; recovery.</strong> 3,673,253 EINs (one row per EIN with an NTEE in ≥1 vintage; 2026-12-18 build). Of <strong>2,037,455</strong> EINs whose <code>ntee_current</code> is null/blank, <strong>all</strong> recover a usable code via <code>ntee_most_recent</code>. Agreement across vintages: unanimous 72.0% / mixed 21.3% / single 6.7%.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -1976,14 +1998,14 @@ s3://nccsdata/crosswalks/cbsa/                # CBSA crosswalk (.csv + .parquet 
 <tbody>
 <tr class="odd">
 <td style="text-align: left;"><code>ntee_resolved_crosswalk.parquet</code></td>
-<td style="text-align: left;">Parquet (zstd) — machine contract, recommended</td>
-<td style="text-align: left;">~103 MB</td>
+<td style="text-align: left;">Parquet (zstd), machine contract, recommended</td>
+<td style="text-align: left;">~105 MB</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/crosswalks/ntee-resolved/ntee_resolved_crosswalk.parquet">Parquet</a></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>ntee_resolved_crosswalk.csv</code></td>
 <td style="text-align: left;">CSV mirror</td>
-<td style="text-align: left;">~752 MB</td>
+<td style="text-align: left;">~761 MB</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/crosswalks/ntee-resolved/ntee_resolved_crosswalk.csv">CSV</a></td>
 </tr>
 <tr class="odd">
@@ -1997,7 +2019,7 @@ s3://nccsdata/crosswalks/cbsa/                # CBSA crosswalk (.csv + .parquet 
 </section>
 <section id="section-address-resolved" class="level2">
 <h2 data-anchor-id="section-address-resolved">Address-resolved crosswalk (address history log)</h2>
-<p>A complete mailing-address log: <strong>one row per (EIN, address spell)</strong>, <code>spell_rank</code> 0 = the current/most-recent address, covering every vintage of both BMF pipelines back to 1989 (11.45M spells across 3.69M organizations; 68% have more than one address). Keyed on <code>EIN2</code> with canonical <code>ein</code> and <code>ein_prefixed</code> alongside (<a href="https://github.com/UrbanInstitute/nccs-contracts/blob/main/decisions/0036-ein-coercion-safety-additive-columns.md">ADR 0036</a>); shape per <a href="https://github.com/UrbanInstitute/nccs-contracts/blob/main/decisions/0042-vintage-retention-latest-convention.md">ADR 0042</a>. Street values begin at the 2009 legacy vintages (earlier legacy files never carried streets); pre-2009 spells keep city/state/zip honestly. ZIPs are normalized to 5 digits for the spell key.</p>
+<p>A complete mailing-address log: <strong>one row per (EIN, address spell)</strong>, <code>spell_rank</code> 0 = the current/most-recent address, covering every vintage of both BMF pipelines back to 1989 (10.97M spells across 3.75M organizations; 64% have more than one address). Keyed on <code>EIN2</code> with canonical <code>ein</code> and <code>ein_prefixed</code> alongside (<a href="https://github.com/UrbanInstitute/nccs-contracts/blob/main/decisions/0036-ein-coercion-safety-additive-columns.md">ADR 0036</a>); shape per <a href="https://github.com/UrbanInstitute/nccs-contracts/blob/main/decisions/0042-vintage-retention-latest-convention.md">ADR 0042</a>. Street values begin at the 2009 legacy vintages (earlier legacy files never carried streets); pre-2009 spells keep city/state/zip honestly. ZIPs are normalized to 5 digits for the spell key.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -2010,14 +2032,14 @@ s3://nccsdata/crosswalks/cbsa/                # CBSA crosswalk (.csv + .parquet 
 <tbody>
 <tr class="odd">
 <td style="text-align: left;"><code>address_resolved_crosswalk.parquet</code></td>
-<td style="text-align: left;">Parquet (zstd) — machine contract, recommended</td>
-<td style="text-align: left;">~182 MB</td>
+<td style="text-align: left;">Parquet (zstd), machine contract, recommended</td>
+<td style="text-align: left;">~281 MB</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/crosswalks/address-resolved/latest/address_resolved_crosswalk.parquet">Parquet</a></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>address_resolved_crosswalk.csv</code></td>
 <td style="text-align: left;">CSV mirror</td>
-<td style="text-align: left;">~1.15 GB</td>
+<td style="text-align: left;">~1.30 GB</td>
 <td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/crosswalks/address-resolved/latest/address_resolved_crosswalk.csv">CSV</a></td>
 </tr>
 <tr class="odd">
@@ -2036,10 +2058,10 @@ s3://nccsdata/crosswalks/cbsa/                # CBSA crosswalk (.csv + .parquet 
 </table>
 <p>Links point at <strong><code>latest/</code></strong> (always the newest build); permanent vintages live at <code>crosswalks/address-resolved/v{YYYY_MM}/</code>.</p>
 <blockquote class="blockquote">
-<p><strong>The 1.15 GB CSV is not Excel-friendly.</strong> It is far past what a spreadsheet will open, and Excel strips the leading zeros from <code>zip5</code>, which is the same corruption described in the warning above. <strong>Prefer the parquet</strong> (~182 MB, the machine contract); use the CSV only for a streaming read where parquet tooling is unavailable.</p>
+<p><strong>The 1.30 GB CSV is not Excel-friendly.</strong> It is far past what a spreadsheet will open, and Excel strips the leading zeros from <code>zip5</code>, which is the same corruption described in the warning above. <strong>Prefer the parquet</strong> (~281 MB, the machine contract); use the CSV only for a streaming read where parquet tooling is unavailable.</p>
 </blockquote>
 <blockquote class="blockquote">
-<p><strong>The 750 MB CSV is not Excel-friendly.</strong> It is far larger than a spreadsheet can open, and Excel strips leading zeros and mangles the JSON <code>ntee_code_distribution</code> column. <strong>Prefer the parquet</strong> (the machine contract); reach for the CSV only for a streaming/<code>awk</code>-style read where parquet tooling isn’t available.</p>
+<p><strong>The 761 MB CSV is not Excel-friendly.</strong> It is far larger than a spreadsheet can open, and Excel strips leading zeros and mangles the JSON <code>ntee_code_distribution</code> column. <strong>Prefer the parquet</strong> (the machine contract); reach for the CSV only for a streaming/<code>awk</code>-style read where parquet tooling isn’t available.</p>
 </blockquote>
 <section id="column-dictionary" class="level3">
 <h3 data-anchor-id="column-dictionary">Column dictionary</h3>
@@ -2159,7 +2181,7 @@ s3://nccsdata/crosswalks/cbsa/                # CBSA crosswalk (.csv + .parquet 
 </section>
 <section id="provenance" class="level3">
 <h3 data-anchor-id="provenance">Provenance</h3>
-<p>The <code>_manifest.json</code> (<a href="https://github.com/UrbanInstitute/nccs-contracts/blob/main/decisions/0014-standardize-manifest-shape.md">ADR 0014</a> shape) records the published provenance — use its <code>sha256</code> to detect changes. As of the 2026-09-15 rebuild:</p>
+<p>The <code>_manifest.json</code> (<a href="https://github.com/UrbanInstitute/nccs-contracts/blob/main/decisions/0014-standardize-manifest-shape.md">ADR 0014</a> shape) records the published provenance. Use its <code>sha256</code> to detect changes. As of the 2026-12-18 rebuild:</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -2174,19 +2196,19 @@ s3://nccsdata/crosswalks/cbsa/                # CBSA crosswalk (.csv + .parquet 
 <tbody>
 <tr class="odd">
 <td style="text-align: left;"><code>vintage</code></td>
-<td style="text-align: left;"><code>2026_09</code> (build version; newest current BMF at build was 2026_07)</td>
+<td style="text-align: left;"><code>2026_12</code> (newest current BMF at build was 2026_12)</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>built_at</code></td>
-<td style="text-align: left;"><code>2026-09-15T10:52:10Z</code></td>
+<td style="text-align: left;"><code>2026-12-18T14:30:19Z</code></td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><code>git_sha</code></td>
-<td style="text-align: left;"><code>dbf33ae</code></td>
+<td style="text-align: left;"><code>a85809f</code></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>row_count</code></td>
-<td style="text-align: left;">3,624,536</td>
+<td style="text-align: left;">3,673,253</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Inputs</td>
@@ -2958,7 +2980,7 @@ s3://nccsdata/crosswalks/cbsa/                # CBSA crosswalk (.csv + .parquet 
 <li><a href="https://nccs.urban.org/nccs/contact/">Contact</a> — questions, corrections, data requests</li>
 </ul>
 <p style="font-size: 0.85em; color: #666; margin-top: 2em;">
-Last verified: 2026-09-16
+Last verified: 2026-12-18
 </p>
 </section>
 

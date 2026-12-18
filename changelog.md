@@ -8,15 +8,15 @@ activeLink: /datasets/
 
 This page records changes to the data sets NCCS publishes, newest first. Each entry summarizes a release note in the [nccs-contracts governance record](https://github.com/UrbanInstitute/nccs-contracts/tree/main/governance/release-notes), which is the authoritative source. Architecture decision records (ADRs) linked below give the full reasoning.
 
-## 2026-12-08: November and December 2026 BMF files, and six new columns in the Unified BMF
+## 2026-12-18: December 2026 BMF files, six new columns in the Unified BMF, and three updated crosswalks
 
-**Data sets:** monthly BMF for November and December 2026 (`processed/bmf/`) and the Unified BMF (`unified/bmf/latest/`). TO FILL: geocoded Unified BMF and per-state files.
+**Data sets:** monthly BMF for November and December 2026 (`processed/bmf/`), the Unified BMF (`unified/bmf/latest/`), the geocoded Unified BMF (`geocoding/unified-bmf/latest/`) and its per-state files, and the NTEE-resolved, address-resolved and census-geo-resolved crosswalks (`crosswalks/`).
 
-**What changed:** the Unified BMF grows by 51,322 organizations, to 3,749,519. It has six new columns that give the role, legal type and field of work of each organization, as the level 1, 2 and 3 columns did in the older NCCS files. The folder `unified/bmf/latest/` held the July 2026 build until 2026-12-08 and is now up to date.
+**What changed:** the Unified BMF grows by 51,322 organizations, to 3,749,519. It has six new columns that give the role, legal type and field of work of each organization, as the level 1, 2 and 3 columns did in the older NCCS files. In the geocoded files, an address that the geocoder could not match now has blank coordinates, not latitude 0 and longitude 0. The three crosswalks cover the new organizations. The folder `unified/bmf/latest/` held the July 2026 build until 2026-12-08 and is now up to date.
 
-**What to do:** if you downloaded the Unified BMF from `unified/bmf/latest/` between 2026-09-15 and 2026-12-08, download it again. If you used the older level columns, use the new ones.
+**What to do:** if you downloaded the Unified BMF from `unified/bmf/latest/` between 2026-09-15 and 2026-12-08, download it again. If you used the older level columns, use the new ones. If you use per-state files, use the names `bmf_unified_XX.csv`. The release note lists the other changes.
 
-**Version:** `2026_12`, published 2026-12-08 from code version `76df495` of `nccs-data-bmf`.
+**Version:** `2026_12`, published from 2026-12-08 to 2026-12-18. The release note gives the code version of each file.
 
 **Attribution:** Released by: Thiyaghessan Poongundranar. Pipeline author: Thiyaghessan Poongundranar. Other credit: none.
 
