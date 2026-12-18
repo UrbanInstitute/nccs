@@ -281,6 +281,11 @@ build_master_headline_table <- function(
     geocoded <- geocoded[grepl("/latest/", geocoded$Key), , drop = FALSE]
   }
   unified  <- manifest[manifest$source == "unified", , drop = FALSE]
+  # unified/bmf/ also holds the older address of the newest build. Link latest/
+  # when present (ADR 0042).
+  if (any(grepl("/latest/", unified$Key))) {
+    unified <- unified[grepl("/latest/", unified$Key), , drop = FALSE]
+  }
 
   # Pick a single headline data CSV + matching dictionary/quality-report URLs
   # out of a manifest subset. Returns a 1-row data.frame or NULL.

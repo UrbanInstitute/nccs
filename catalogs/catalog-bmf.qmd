@@ -87,13 +87,15 @@ For background on what the BMF contains and its scope limitations, see the [BMF 
 
 ## Unified BMF
 
-One row per EIN spanning 1989 to present, with the most recent values for each organization. Three columns record where each row came from: `first_vintage_ym` and `last_vintage_ym` give the first and last monthly BMF file (year and month) in which the organization appears, and `bmf_source` says whether the current values came from the modern monthly files or the pre-2023 legacy files. This is the primary product for longitudinal analysis and as a sampling frame. **3,698,197 unique EINs**, built from 121 source files (86 legacy, 35 current-monthly) spanning 1989–2026 (build of 2026-09-15).
+One row per EIN spanning 1989 to present, with the most recent values for each organization. Three columns record where each row came from: `first_vintage_ym` and `last_vintage_ym` give the first and last monthly BMF file (year and month) in which the organization appears, and `bmf_source` says whether the current values came from the modern monthly files or the pre-2023 legacy files. This is the primary product for longitudinal analysis and as a sampling frame. **3,749,519 unique EINs**, built from 123 source files (86 legacy, 37 current-monthly) covering 1989 to 2026 (build of 2026-12-08).
 
 The join key is `ein` (`XX-XXXXXXX`), unchanged. The Unified BMF additionally carries two coercion-safe renderings of the same key ([ADR 0036](https://github.com/UrbanInstitute/nccs-contracts/blob/main/decisions/0036-ein-coercion-safety-additive-columns.md)): **`ein_prefixed`** (`ein-XX-XXXXXXX`, lowercase — provably text, recommended for new joins) and **`EIN2`** (`EIN-XX-XXXXXXX`, uppercase — a legacy-compatibility alias for merges written against the older Unified BMF / harmonized CORE format). Use whichever fits your existing code; all renderings are bijective with the same underlying 9-digit EIN.
 
 > **Renamed from "Master BMF" (2026-07-01).** This product was briefly published as "Master BMF"; it has been renamed back to **Unified BMF**, restoring the name the research community originally knew it by ([ADR 0037](https://github.com/UrbanInstitute/nccs-contracts/blob/main/decisions/0037-master-bmf-rename-unified-supersession-provenance.md)). This is a **non-silent supersession**: the prior `s3://nccsdata/master/bmf/` path stays live and reachable through **2026-09-28** (a 90-day window), after which it moves to a retained, citable archive — it is never deleted. If you bookmarked or scripted against the old path, re-pin to `s3://nccsdata/unified/bmf/` before the cutover.
 
 The **geocoded** variant is the recommended default — it carries the same row schema as the plain file plus lat/lon joined against a deduplicated address table. The geocoded extension and its per-state marts completed the same rename (2026-07-02, [ADR 0039](https://github.com/UrbanInstitute/nccs-contracts/blob/main/decisions/0039-unified-bmf-geocoded-extension-rename.md)): they are now the **geocoded Unified BMF** at `geocoding/unified-bmf/` and `unified/bmf/state_marts/`. As of the 2026-07 rebuild, both artifacts also publish permanent per-build vintages (`v{YYYY_MM}/`) plus a stable **`latest/`** folder that always serves the newest build ([ADR 0042](https://github.com/UrbanInstitute/nccs-contracts/blob/main/decisions/0042-vintage-retention-latest-convention.md)) — link `latest/` for always-current, cite `v*/` for reproducibility. The 2026-07 rebuild also recovered street addresses from the 2009-2022 legacy vintages, lifting geocoded coverage from 59.9% to **82.7%** of organizations.
+
+> **December 2026 build: six new columns, and blank coordinates for unmatched addresses.** The Unified BMF now says whether an organization is operating, supporting or mutual benefit (`nccs_org_role`), its legal type (`nccs_org_legal_type`) and its field of work (`nccs_org_field`). Each has a matching column with the value in words. They replace the level 1, 2 and 3 columns of the older NCCS files. If you downloaded the plain file from `unified/bmf/latest/` between 2026-09-15 and 2026-12-08, download it again. In the geocoded files, an address that the geocoder could not match now has blank coordinates, not latitude 0 and longitude 0. Details: [release note](https://github.com/UrbanInstitute/nccs-contracts/blob/main/governance/release-notes/bmf-2026-12.md).
 
 > **NTEE-V2 codes corrected (2026-09-15).** The `nteev2_code` and `nteev2` columns were wrong for about 8.5% of rows: organization-type codes 01-19 were repeated in the activity slot (`B11` published as `EDU-B11-MS` instead of `EDU-B00-MS`). A second set of rows carried stale values from monthly files that predated the June 2026 NTEE cleaner fix. Both are corrected in place in this build, in every per-month and legacy file, the state marts, and the NTEE-resolved crosswalk; no columns or rows were added or removed. If you group by `nteev2_code` or `nteev2`, re-pull. Details: [changelog](/changelog/) and [ADR 0048](https://github.com/UrbanInstitute/nccs-contracts/blob/main/decisions/0048-nteev2-specialty-code-x00-rule.md). Defect identified by Jesse Lecy (Nonprofit Open Data Collective).
 
@@ -115,7 +117,7 @@ if (!is.null(headline)) {
 
 ### Download by State/Territory
 
-For users who only need a single state, the geocoded Unified BMF is also published as per-state marts (50 states + DC, U.S. territories, APO/FPO military codes, Compact of Free Association nations, and a `ZZ` bucket for rows with no resolvable state). Each mart carries lat/lon and shares a schema and dictionary with the geocoded headline file above. The files are named `bmf_unified_XX.csv`; the same files remain available under the earlier name `bmf_master_XX.csv` through 2026-12-15, so existing links keep working until then.
+For users who only need a single state, the geocoded Unified BMF is also published as per-state marts (50 states + DC, U.S. territories, APO/FPO military codes, Compact of Free Association nations, and a `ZZ` bucket for rows with no resolvable state). Each mart carries lat/lon and shares a schema and dictionary with the geocoded headline file above. The files are named `bmf_unified_XX.csv`. Files with the earlier name `bmf_master_XX.csv` still hold the September 2026 build, and NCCS no longer updates them.
 
 ```{r}
 state_files <- build_state_files_section(manifest, state_mapping)
@@ -134,8 +136,9 @@ knitr::kable(
 ```
 s3://nccsdata/geocoding/unified-bmf/latest/  # Geocoded variant (recommended; always the newest build)
 s3://nccsdata/geocoding/unified-bmf/merged/  # Geocoded rolling build
-s3://nccsdata/geocoding/unified-bmf/v2026_09/ # Permanent per-build version (parquet); v2026_07/ remains
-s3://nccsdata/unified/bmf/                   # Plain Unified BMF (bmf_unified.{parquet,csv} + dictionary + quality report + _manifest.json)
+s3://nccsdata/geocoding/unified-bmf/v2026_12/ # Permanent per-build version (parquet); v2026_09/ and v2026_07/ remain
+s3://nccsdata/unified/bmf/latest/            # Plain Unified BMF (always the newest build)
+s3://nccsdata/unified/bmf/v2026_12/          # Plain Unified BMF, permanent copy of this build (parquet)
 s3://nccsdata/unified/bmf/state_marts/csv/   # Per-state geocoded marts (bmf_unified_XX.csv)
 ```
 
@@ -289,7 +292,7 @@ Full producer documentation: [County FIPS crosswalk](https://urbaninstitute.gith
 
 A per-EIN NTEE classification **recovered across every vintage** of both BMF pipelines (the current monthly file and the legacy 501CX archive). The Unified BMF carries each organization's NTEE *as reported in its most-recent vintage* — which silently discards a known older code when the newest one is blank. The IRS sometimes nulls an organization's `NTEE_CD` at source: **Carnegie Mellon (EIN 25-0969449)** is blank in the current BMF but was coded `B43` (University) in the legacy vintages. No cleaner can classify a null; only a cross-vintage lookup can recover it.
 
-This crosswalk does that recovery. It aggregates the verbatim raw NTEE code per EIN across all 114 vintages, cleans the distinct codes once with the current NTEE transform, and exposes the full history so **you pick the resolution rule that fits your use** — it takes no opinionated single pick (per [ADR 0016](https://github.com/UrbanInstitute/nccs-contracts/blob/main/decisions/0016-no-canonical-cross-dataset-merge.md), consumer-composes). It is **not** a column on the Unified BMF: **join it onto the BMF or CORE by `ein`** (`XX-XXXXXXX`) and apply the rule you want.
+This crosswalk does that recovery. It aggregates the verbatim raw NTEE code per EIN across all monthly files, cleans the distinct codes once with the current NTEE transform, and exposes the full history so **you pick the resolution rule that fits your use**: it takes no opinionated single pick (per [ADR 0016](https://github.com/UrbanInstitute/nccs-contracts/blob/main/decisions/0016-no-canonical-cross-dataset-merge.md), consumer-composes). It is **not** a column on the Unified BMF: **join it onto the BMF or CORE by `ein`** (`XX-XXXXXXX`) and apply the rule you want.
 
 **The four resolution views** (each EIN carries all of them):
 
@@ -300,35 +303,35 @@ This crosswalk does that recovery. It aggregates the verbatim raw NTEE code per 
 
 Each of the first three carries `_subsector` (NTEEv2 subsector, e.g. `UNI`/`HOS`/`EDU`) and `_nteev2` (full NTEEv2 code) derivatives, plus `n_distinct_codes`, `n_vintages_with_ntee`, and `ntee_agreement` (`single`/`unanimous`/`mixed`) as a confidence signal. To filter for universities, for example, use `ntee_most_recent_subsector == 'UNI'` — not a substring guess.
 
-**Scale & recovery.** 3,624,536 EINs (one row per EIN with an NTEE in ≥1 vintage; 2026-09-15 build). Of **2,039,980** EINs whose `ntee_current` is null/blank, **all** recover a usable code via `ntee_most_recent`. Agreement across vintages: unanimous 71.7% / mixed 21.5% / single 6.8%.
+**Scale & recovery.** 3,673,253 EINs (one row per EIN with an NTEE in ≥1 vintage; 2026-12-18 build). Of **2,037,455** EINs whose `ntee_current` is null/blank, **all** recover a usable code via `ntee_most_recent`. Agreement across vintages: unanimous 72.0% / mixed 21.3% / single 6.7%.
 
 | File | Format | Size | Download |
 |:---|:---|:---|:---|
-| `ntee_resolved_crosswalk.parquet` | Parquet (zstd) — machine contract, recommended | ~103 MB | <a href='https://nccsdata.s3.us-east-1.amazonaws.com/crosswalks/ntee-resolved/ntee_resolved_crosswalk.parquet'>Parquet</a> |
-| `ntee_resolved_crosswalk.csv` | CSV mirror | ~752 MB | <a href='https://nccsdata.s3.us-east-1.amazonaws.com/crosswalks/ntee-resolved/ntee_resolved_crosswalk.csv'>CSV</a> |
+| `ntee_resolved_crosswalk.parquet` | Parquet (zstd), machine contract, recommended | ~105 MB | <a href='https://nccsdata.s3.us-east-1.amazonaws.com/crosswalks/ntee-resolved/ntee_resolved_crosswalk.parquet'>Parquet</a> |
+| `ntee_resolved_crosswalk.csv` | CSV mirror | ~761 MB | <a href='https://nccsdata.s3.us-east-1.amazonaws.com/crosswalks/ntee-resolved/ntee_resolved_crosswalk.csv'>CSV</a> |
 | `_manifest.json` | Provenance ([ADR 0014](https://github.com/UrbanInstitute/nccs-contracts/blob/main/decisions/0014-standardize-manifest-shape.md)) | — | <a href='https://nccsdata.s3.us-east-1.amazonaws.com/crosswalks/ntee-resolved/_manifest.json'>manifest.json</a> |
 
 ## Address-resolved crosswalk (address history log) {#section-address-resolved}
 
-A complete mailing-address log: **one row per (EIN, address spell)**, `spell_rank` 0 = the current/most-recent address, covering every vintage of both BMF pipelines back to 1989 (11.45M spells across 3.69M organizations; 68% have more than one address). Keyed on `EIN2` with canonical `ein` and `ein_prefixed` alongside ([ADR 0036](https://github.com/UrbanInstitute/nccs-contracts/blob/main/decisions/0036-ein-coercion-safety-additive-columns.md)); shape per [ADR 0042](https://github.com/UrbanInstitute/nccs-contracts/blob/main/decisions/0042-vintage-retention-latest-convention.md). Street values begin at the 2009 legacy vintages (earlier legacy files never carried streets); pre-2009 spells keep city/state/zip honestly. ZIPs are normalized to 5 digits for the spell key.
+A complete mailing-address log: **one row per (EIN, address spell)**, `spell_rank` 0 = the current/most-recent address, covering every vintage of both BMF pipelines back to 1989 (10.97M spells across 3.75M organizations; 64% have more than one address). Keyed on `EIN2` with canonical `ein` and `ein_prefixed` alongside ([ADR 0036](https://github.com/UrbanInstitute/nccs-contracts/blob/main/decisions/0036-ein-coercion-safety-additive-columns.md)); shape per [ADR 0042](https://github.com/UrbanInstitute/nccs-contracts/blob/main/decisions/0042-vintage-retention-latest-convention.md). Street values begin at the 2009 legacy vintages (earlier legacy files never carried streets); pre-2009 spells keep city/state/zip honestly. ZIPs are normalized to 5 digits for the spell key.
 
 
 | File | Notes | Size | Link |
 |:---|:---|:---|:---|
-| `address_resolved_crosswalk.parquet` | Parquet (zstd) — machine contract, recommended | ~182 MB | <a href='https://nccsdata.s3.us-east-1.amazonaws.com/crosswalks/address-resolved/latest/address_resolved_crosswalk.parquet'>Parquet</a> |
-| `address_resolved_crosswalk.csv` | CSV mirror | ~1.15 GB | <a href='https://nccsdata.s3.us-east-1.amazonaws.com/crosswalks/address-resolved/latest/address_resolved_crosswalk.csv'>CSV</a> |
+| `address_resolved_crosswalk.parquet` | Parquet (zstd), machine contract, recommended | ~281 MB | <a href='https://nccsdata.s3.us-east-1.amazonaws.com/crosswalks/address-resolved/latest/address_resolved_crosswalk.parquet'>Parquet</a> |
+| `address_resolved_crosswalk.csv` | CSV mirror | ~1.30 GB | <a href='https://nccsdata.s3.us-east-1.amazonaws.com/crosswalks/address-resolved/latest/address_resolved_crosswalk.csv'>CSV</a> |
 | `address_resolved_crosswalk_quality.json` | Build quality summary | — | <a href='https://nccsdata.s3.us-east-1.amazonaws.com/crosswalks/address-resolved/latest/address_resolved_crosswalk_quality.json'>quality.json</a> |
 | `_manifest.json` | Provenance ([ADR 0014](https://github.com/UrbanInstitute/nccs-contracts/blob/main/decisions/0014-standardize-manifest-shape.md)) | — | <a href='https://nccsdata.s3.us-east-1.amazonaws.com/crosswalks/address-resolved/latest/_manifest.json'>manifest.json</a> |
 
 Links point at **`latest/`** (always the newest build); permanent vintages live at `crosswalks/address-resolved/v{YYYY_MM}/`.
 
-> **The 1.15 GB CSV is not Excel-friendly.** It is far past what a spreadsheet
+> **The 1.30 GB CSV is not Excel-friendly.** It is far past what a spreadsheet
 > will open, and Excel strips the leading zeros from `zip5`, which is the same
-> corruption described in the warning above. **Prefer the parquet** (~182 MB,
+> corruption described in the warning above. **Prefer the parquet** (~281 MB,
 > the machine contract); use the CSV only for a streaming read where parquet
 > tooling is unavailable.
 
-> **The 750 MB CSV is not Excel-friendly.** It is far larger than a spreadsheet can open, and Excel strips leading zeros and mangles the JSON `ntee_code_distribution` column. **Prefer the parquet** (the machine contract); reach for the CSV only for a streaming/`awk`-style read where parquet tooling isn't available.
+> **The 761 MB CSV is not Excel-friendly.** It is far larger than a spreadsheet can open, and Excel strips leading zeros and mangles the JSON `ntee_code_distribution` column. **Prefer the parquet** (the machine contract); reach for the CSV only for a streaming/`awk`-style read where parquet tooling isn't available.
 
 ### Column dictionary
 
@@ -361,14 +364,14 @@ There is **no separate data-dictionary CSV** for this artifact — the contracte
 
 ### Provenance
 
-The `_manifest.json` ([ADR 0014](https://github.com/UrbanInstitute/nccs-contracts/blob/main/decisions/0014-standardize-manifest-shape.md) shape) records the published provenance — use its `sha256` to detect changes. As of the 2026-09-15 rebuild:
+The `_manifest.json` ([ADR 0014](https://github.com/UrbanInstitute/nccs-contracts/blob/main/decisions/0014-standardize-manifest-shape.md) shape) records the published provenance. Use its `sha256` to detect changes. As of the 2026-12-18 rebuild:
 
 | Field | Value |
 |:---|:---|
-| `vintage` | `2026_09` (build version; newest current BMF at build was 2026_07) |
-| `built_at` | `2026-09-15T10:52:10Z` |
-| `git_sha` | `dbf33ae` |
-| `row_count` | 3,624,536 |
+| `vintage` | `2026_12` (newest current BMF at build was 2026_12) |
+| `built_at` | `2026-12-18T14:30:19Z` |
+| `git_sha` | `a85809f` |
+| `row_count` | 3,673,253 |
 | Inputs | current + legacy intermediate parquets (`ntee_code_raw`), plus the sha256 of `transform_ntee_code.R` and the legacy 5-char lookup |
 
 The crosswalk is **rebuilt monthly** after each new current BMF lands, so `ntee_current` tracks the newest vintage (the legacy half is static); uploads are idempotent (unchanged files skipped via the manifest `sha256`). Always read the live `_manifest.json` for the current `vintage`/`git_sha`/`built_at`.

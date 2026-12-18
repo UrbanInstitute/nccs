@@ -399,3 +399,28 @@ test_that("build_raw_legacy_section handles empty source", {
   out <- build_raw_legacy_section(manifest)
   expect_equal(nrow(out), 0)
 })
+
+test_that("the plain Unified BMF row links latest/ when the listing has it", {
+  files <- c(
+    "bmf_unified.csv",
+    "bmf_unified_data_dictionary.csv",
+    "bmf_unified_quality_report.html"
+  )
+  keys <- c(
+    paste0("unified/bmf/", files),
+    paste0("unified/bmf/latest/", files),
+    "unified/bmf/v2026_12/bmf_unified.parquet"
+  )
+  listing <- data.frame(
+    source = "unified",
+    Key = keys,
+    Size = 1e6,
+    URL = paste0("https://example.org/", keys)
+  )
+
+  headline <- build_master_headline_table(listing)
+
+  expect_match(headline$download, "unified/bmf/latest/bmf_unified.csv", fixed = TRUE)
+  expect_match(headline$dictionary, "unified/bmf/latest/", fixed = TRUE)
+  expect_match(headline$quality_report, "unified/bmf/latest/", fixed = TRUE)
+})
