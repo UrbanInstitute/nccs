@@ -8,6 +8,20 @@ activeLink: /datasets/
 
 This page records changes to the data sets NCCS publishes, newest first. Each entry summarizes a release note in the [nccs-contracts governance record](https://github.com/UrbanInstitute/nccs-contracts/tree/main/governance/release-notes), which is the authoritative source. Architecture decision records (ADRs) linked below give the full reasoning.
 
+## 2026-12-18: Sector in Brief version 2026.10, donor-advised fund returns counted once
+
+**Data sets:** the Sector in Brief panel files (`sector-in-brief/v2026.10/` and `sector-in-brief/latest/`). Only the donor-advised fund panel, `daf.parquet`, differs from version 2026.09.
+
+**What changed:** earlier versions counted a donor-advised fund return twice when the organization filed it twice (an original and a later corrected version). This version keeps the newest filing of each return. The figures fall: for 2021, contributions go from $118.3 billion to $100.6 billion and fund value from $324.7 billion to $272.2 billion; for 2022 the falls are 5.6% and 3.3%; for 2023, 3.0% and 2.4%. The number of donor-advised funds is still mostly made of values that organizations reported in error, so do not use it as a count of funds.
+
+**What to do:** if you saved or cited donor-advised fund figures from the dashboard or from an earlier version of the file, take them again. The earlier figures were too high.
+
+**Version:** `2026.10`, published 2026-12-18 from commit `0edd89f` of `sector-in-brief-data`.
+
+**Attribution:** Released by: Thiyaghessan Poongundranar. Pipeline author: Thiyaghessan Poongundranar. Other credit: none.
+
+**Source:** release note [sector-in-brief-2026-10](https://github.com/UrbanInstitute/nccs-contracts/blob/main/governance/release-notes/sector-in-brief-2026-10.md).
+
 ## 2026-12-18: Sector in Brief dashboard and data updated to version 2026.09
 
 **Data sets:** the Sector in Brief panel files (`sector-in-brief/v2026.09/` and `sector-in-brief/latest/`) and the [Sector in Brief dashboard](https://urban-main.shinyapps.io/sector-in-brief/).
