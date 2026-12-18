@@ -8,6 +8,20 @@ activeLink: /datasets/
 
 This page records changes to the data sets NCCS publishes, newest first. Each entry summarizes a release note in the [nccs-contracts governance record](https://github.com/UrbanInstitute/nccs-contracts/tree/main/governance/release-notes), which is the authoritative source. Architecture decision records (ADRs) linked below give the full reasoning.
 
+## 2026-12-18: Sector in Brief dashboard and data updated to version 2026.09
+
+**Data sets:** the Sector in Brief panel files (`sector-in-brief/v2026.09/` and `sector-in-brief/latest/`) and the [Sector in Brief dashboard](https://urban-main.shinyapps.io/sector-in-brief/).
+
+**What changed:** the dashboard's figures now come from the December 2026 BMF and the CORE files as corrected on 2026-12-07. Finances for 1989 to 2011 are lower: total revenue falls by between 1.3% and 31.9% a year, because the corrected files count each return once. 1999 is the exception and rises 95.9%, because returns with wrong period ends are back in that tax year. Finances for 2012 onward are within 0.5% of the earlier figures. Hospitals and universities are now counted in their own subsectors, not in general health and education: for 2025, hospitals go from 549 to 5,688 and universities from 636 to 3,632. The count of nonprofits for 2026 rises from 1,974,458 to 2,059,694. The number of donor-advised funds is mostly made of values that organizations reported in error (37 returns report more than one million funds each), so do not use it as a count of funds; NCCS publishes the values as filed. The dollar amounts for donor-advised funds did not change.
+
+**What to do:** if you saved or cited dashboard figures for 1989 to 2011, or subsector counts for hospitals, universities, health or education, take them again from the dashboard. If you need the earlier figures, read `sector-in-brief/v2026.08/`. Total revenue before 2012 will change once more in a later version.
+
+**Version:** `2026.09`, published 2026-12-18 from commit `83ce23f` of `sector-in-brief-data`.
+
+**Attribution:** Released by: Thiyaghessan Poongundranar. Pipeline author: Thiyaghessan Poongundranar. Other credit: none.
+
+**Source:** release note [sector-in-brief-2026-09](https://github.com/UrbanInstitute/nccs-contracts/blob/main/governance/release-notes/sector-in-brief-2026-09.md).
+
 ## 2026-12-18: December 2026 BMF files, six new columns in the Unified BMF, and three updated crosswalks
 
 **Data sets:** monthly BMF for November and December 2026 (`processed/bmf/`), the Unified BMF (`unified/bmf/latest/`), the geocoded Unified BMF (`geocoding/unified-bmf/latest/`) and its per-state files, and the NTEE-resolved, address-resolved and census-geo-resolved crosswalks (`crosswalks/`).
