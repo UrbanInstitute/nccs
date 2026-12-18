@@ -26,31 +26,34 @@ file.copy(file.path(catalogs_dir, "catalog-bmf.qmd"), work)
 file.copy(file.path(catalogs_dir, "_quarto.yml"),     work)
 dir.create(file.path(work, "R"))
 file.copy(file.path(catalogs_dir, "R", "bmf_helpers.R"), file.path(work, "R"))
+# bmf_helpers.R loads extractors.R when it is sourced, so the page cannot
+# render without it.
+file.copy(file.path(catalogs_dir, "R", "extractors.R"),  file.path(work, "R"))
 dir.create(file.path(work, "styles"))
 file.copy(file.path(catalogs_dir, "styles", "catalog.css"), file.path(work, "styles"))
 
 # Synthetic manifest
 fixture <- data.frame(
-  source = c("master","master","master",
+  source = c("state_mart","state_mart","state_mart",
              "unified","unified",
              "geocoded",
              "processed","processed","processed",
              "processed","processed","processed",
              "legacy","legacy","legacy","legacy",
              "raw_legacy","raw_legacy"),
-  Prefix = c(rep("master/bmf/", 3),
+  Prefix = c(rep("unified/bmf/state_marts/csv/", 3),
              rep("unified/bmf/", 2),
-             "geocoding/master/merged/",
+             "geocoding/unified-bmf/",
              rep("processed/bmf/", 6),
              rep("processed/bmf-legacy/", 4),
              rep("legacy/bmf/", 2)),
   Key = c(
-    "master/bmf/BMF_MASTER_CA.csv",
-    "master/bmf/BMF_MASTER_NY.csv",
-    "master/bmf/BMF_MASTER_TX.csv",
-    "unified/bmf/bmf_unified.csv",
-    "unified/bmf/bmf_unified_data_dictionary.csv",
-    "geocoding/master/merged/bmf_master_geocoded.parquet",
+    "unified/bmf/state_marts/csv/bmf_unified_CA.csv",
+    "unified/bmf/state_marts/csv/bmf_unified_NY.csv",
+    "unified/bmf/state_marts/csv/bmf_unified_TX.csv",
+    "unified/bmf/latest/bmf_unified.csv",
+    "unified/bmf/latest/bmf_unified_data_dictionary.csv",
+    "geocoding/unified-bmf/latest/bmf_unified_geocoded.csv",
     # 2026-01 monthly (data + dict + qr)
     "processed/bmf/2026_01/bmf_2026_01_processed.csv",
     "processed/bmf/2026_01/bmf_2026_01_data_dictionary.csv",
@@ -107,15 +110,15 @@ check(grepl("Which dataset should I use?", html, fixed = TRUE),
       "Hero decision section heading present")
 check(grepl(">Unified BMF<", html),
       "Unified BMF section heading present")
-check(grepl("Master BMF (geocoded)", html, fixed = TRUE),
-      "Geocoded variant labeled in headline table (not renamed by ADR 0037)")
+check(grepl("Unified BMF (geocoded)", html, fixed = TRUE),
+      "Geocoded variant labeled in headline table")
 check(grepl("Dictionary", html, fixed = TRUE),
       "Headline table renders DICTIONARY button per row")
 # Geocoded row appears before plain row in headline table.
 # Use the geocoded *URL* (unique to the table) and the plain unified BMF URL
 # instead of "Unified BMF" text (which also appears in the H2 heading).
-pos_geo_url   <- regexpr("geocoding/master/merged/", html)
-pos_plain_url <- regexpr("unified/bmf/bmf_unified\\.csv", html)
+pos_geo_url   <- regexpr("geocoding/unified-bmf/latest/bmf_unified_geocoded\\.csv", html)
+pos_plain_url <- regexpr("unified/bmf/latest/bmf_unified\\.csv", html)
 check(pos_geo_url > 0 && pos_plain_url > 0 && pos_geo_url < pos_plain_url,
       "Geocoded variant rendered before plain variant in headline table")
 check(grepl(">Monthly BMF<", html),
@@ -125,15 +128,15 @@ check(grepl("Raw Archives", html, fixed = TRUE),
 check(grepl("Raw Legacy BMF", html, fixed = TRUE),
       "Raw Legacy subsection present")
 
-check(grepl("BMF_MASTER_CA\\.csv", html), "California master URL rendered")
-check(grepl("BMF_MASTER_NY\\.csv", html), "New York master URL rendered")
-check(grepl("BMF_MASTER_TX\\.csv", html), "Texas master URL rendered")
+check(grepl("bmf_unified_CA\\.csv", html), "California per-state file linked")
+check(grepl("bmf_unified_NY\\.csv", html), "New York per-state file linked")
+check(grepl("bmf_unified_TX\\.csv", html), "Texas per-state file linked")
 
 check(grepl(">Wyoming<", html),
       "Wyoming row present even when no file exists (left-join filler)")
 
-check(grepl("bmf_master_geocoded\\.parquet", html),
-      "Geocoded master file linked")
+check(grepl("bmf_unified_geocoded\\.csv", html),
+      "Geocoded Unified BMF file linked")
 
 check(grepl("bmf_2026_01_quality_report\\.html", html),
       "2026-01 quality report URL present")
@@ -183,11 +186,11 @@ check(!grepl("nccs-legacy/dictionary/bmf/bmf_archive_html/BMF-2010-04-501CX-NONP
 check(grepl("Last verified:", html, fixed = TRUE),
       "Auto-stamped 'Last verified' footer present")
 
-# The unified/bmf/bmf_unified.csv headline file lives at a different S3
-# prefix (unified/bmf/) than the state-by-state slice table (master/bmf/
-# state-suffixed files, e.g. BMF_MASTER_CA.csv) — it should appear exactly
-# once, in the headline table only, and never bleed into the state table.
-unified_links <- gregexpr("unified/bmf/bmf_unified\\.csv", html)[[1]]
+# The headline file unified/bmf/latest/bmf_unified.csv sits in a different
+# folder from the per-state files (unified/bmf/state_marts/csv/, for example
+# bmf_unified_CA.csv). It should appear exactly once, in the headline table,
+# and never in the per-state table.
+unified_links <- gregexpr("unified/bmf/latest/bmf_unified\\.csv", html)[[1]]
 unified_link_count <- if (length(unified_links) == 1 && unified_links[1] == -1L) 0L else length(unified_links)
 check(unified_link_count == 1,
       "Unified BMF headline file appears once (in headline table) and not in state slices")
