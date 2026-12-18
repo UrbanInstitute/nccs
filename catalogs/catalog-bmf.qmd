@@ -82,6 +82,7 @@ For background on what the BMF contains and its scope limitations, see the [BMF 
 | Canonical county FIPS, or to roll up to metro areas | **Geography crosswalks** | Optional join layers for the geocoded BMF (TIGER 2023 / OMB 2023) |
 | An NTEE code for an org whose current code is blank | **NTEE-resolved crosswalk** | Recovers a per-EIN NTEE across all vintages (current + legacy); join by `ein` |
 | Where an organization was located in a given year, or whether it moved | **[Address-resolved crosswalk](#section-address-resolved)** | Full mailing-address history, one row per (EIN, address); the Unified BMF carries only the latest address |
+| The census block, tract, county, ZIP code area or congressional district of an organization | **[Census-geo-resolved crosswalk](#section-census-geo-resolved)** | One row per organization; join by `ein` |
 
 <br><hr><br>
 
@@ -383,6 +384,71 @@ s3://nccsdata/crosswalks/ntee-resolved/   # .parquet (machine contract) + .csv m
 ```
 
 The prefix is flat — the vintage is carried in `_manifest.json`, not in the path. Rationale: [ADR 0034](https://github.com/UrbanInstitute/nccs-contracts/blob/main/decisions/0034-ntee-resolved-crosswalk.md).
+
+<br><hr><br>
+
+## Census-geo-resolved crosswalk (census block, ZIP code area and congressional district) {#section-census-geo-resolved}
+
+This crosswalk gives the census geography of each organization in the geocoded Unified BMF. It has one row per organization. Join it to the Unified BMF or to CORE by `ein`.
+
+For each organization it gives:
+
+- the census block that contains its address, under the 2020 boundaries and under the 2010 boundaries
+- the 2020 ZIP Code Tabulation Area, which is the Census Bureau's area for a ZIP code
+- the congressional district, for the Congress named in `congress_session`
+
+**Tract, county and state come from the block code.** The crosswalk does not store them. Take the first digits of the 15-digit block code:
+
+| You need | Take |
+|:---|:---|
+| State | first 2 digits |
+| County | first 5 digits |
+| Tract | first 11 digits |
+| Block group | first 12 digits |
+
+**Not every organization has a block.** An organization gets a block only when the geocoder placed its address at a street address. When the geocoder placed the address only by ZIP code, street name or city, the four geography columns are blank. About two in three organizations have a block. The [release note](https://github.com/UrbanInstitute/nccs-contracts/blob/main/governance/release-notes/bmf-2026-12.md) gives the counts for the current build.
+
+| File | Notes | Size | Link |
+|:---|:---|:---|:---|
+| `census_geo_resolved_crosswalk.parquet` | Parquet, recommended | ~134 MB | <a href='https://nccsdata.s3.us-east-1.amazonaws.com/crosswalks/census-geo-resolved/latest/census_geo_resolved_crosswalk.parquet'>Parquet</a> |
+| `census_geo_resolved_crosswalk.csv` | CSV copy | ~563 MB | <a href='https://nccsdata.s3.us-east-1.amazonaws.com/crosswalks/census-geo-resolved/latest/census_geo_resolved_crosswalk.csv'>CSV</a> |
+| `census_geo_resolved_crosswalk_data_dictionary.csv` | Column descriptions | 2 kb | <a href='https://nccsdata.s3.us-east-1.amazonaws.com/crosswalks/census-geo-resolved/latest/census_geo_resolved_crosswalk_data_dictionary.csv'>CSV</a> |
+| `_manifest.json` | Build record: code version, inputs, row counts and checksums ([ADR 0014](https://github.com/UrbanInstitute/nccs-contracts/blob/main/decisions/0014-standardize-manifest-shape.md)) | 2 kb | <a href='https://nccsdata.s3.us-east-1.amazonaws.com/crosswalks/census-geo-resolved/latest/_manifest.json'>manifest.json</a> |
+
+The links point at `latest/`, which always holds the newest build. Each build also stays in its own dated folder, `crosswalks/census-geo-resolved/v{YYYY_MM}/`, as a parquet file. Cite a dated folder when others need to reproduce your work.
+
+> **Read the block codes as text.** A spreadsheet turns a 15-digit code into a rounded number and drops the leading zero of states such as Alabama (`01`). The CSV is also too large for a spreadsheet. Use the parquet file where you can.
+
+### Column dictionary
+
+One row per organization, 15 columns.
+
+| Column | Type | Description |
+|:---|:---|:---|
+| `ein` | string | EIN as `XX-XXXXXXX`. The join key. |
+| `ein_prefixed` | string | The same EIN as `ein-XX-XXXXXXX` ([ADR 0036](https://github.com/UrbanInstitute/nccs-contracts/blob/main/decisions/0036-ein-coercion-safety-additive-columns.md)) |
+| `EIN2` | string | The same EIN as `EIN-XX-XXXXXXX` |
+| `block_geoid_2020` | string | 15-digit census block code, 2020 boundaries. Blank unless the geocoder placed the address at a street address. |
+| `block_geoid_2010` | string | 15-digit census block code, 2010 boundaries |
+| `zcta_2020` | string | 5-digit ZIP Code Tabulation Area, 2020 boundaries |
+| `congressional_district` | string | 4 digits: 2 for the state, 2 for the district |
+| `geo_match_addr` | string | The address the geocoder matched |
+| `geo_addr_type` | string | How precisely the geocoder placed the address. A block is given for `PointAddress`, `Subaddress`, `StreetAddress`, `StreetAddressExt` and `StreetInt`. |
+| `geo_score` | number | The geocoder's confidence in the match, 0 to 100 |
+| `org_addr_is_po_box` | boolean | TRUE when the address is a post office box, so the location is the post office and not the organization |
+| `tiger_year_2020` | integer | Year of the Census boundary files used for the 2020 block and ZIP Code Tabulation Area |
+| `tiger_year_2010` | integer | Year of the Census boundary files used for the 2010 block |
+| `congress_session` | integer | The Congress the districts belong to, for example 119 |
+| `source_vintage` | string | The geocoded Unified BMF build the crosswalk was made from, as `YYYY_MM` |
+
+### Access via S3
+
+```
+s3://nccsdata/crosswalks/census-geo-resolved/latest/     # newest build: parquet, CSV, data dictionary, _manifest.json
+s3://nccsdata/crosswalks/census-geo-resolved/v2026_12/   # this build, kept permanently (parquet); v2026_09/ remains
+```
+
+The rule for which addresses get a block, and the reasons for it, are in [ADR 0045](https://github.com/UrbanInstitute/nccs-contracts/blob/main/decisions/0045-census-geo-resolved-crosswalk.md).
 
 <br><hr><br>
 

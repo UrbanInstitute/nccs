@@ -119,6 +119,11 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;"><strong><a href="#section-address-resolved">Address-resolved crosswalk</a></strong></td>
 <td style="text-align: left;">Full mailing-address history, one row per (EIN, address); the Unified BMF carries only the latest address</td>
 </tr>
+<tr class="odd">
+<td style="text-align: left;">The census block, tract, county, ZIP code area or congressional district of an organization</td>
+<td style="text-align: left;"><strong><a href="#section-census-geo-resolved">Census-geo-resolved crosswalk</a></strong></td>
+<td style="text-align: left;">One row per organization; join by <code>ein</code></td>
+</tr>
 </tbody>
 </table>
 <br>
@@ -2222,6 +2227,183 @@ s3://nccsdata/crosswalks/cbsa/                # CBSA crosswalk (.csv + .parquet 
 <h3 data-anchor-id="access-via-s3-3">Access via S3</h3>
 <pre><code>s3://nccsdata/crosswalks/ntee-resolved/   # .parquet (machine contract) + .csv mirror + _manifest.json</code></pre>
 <p>The prefix is flat — the vintage is carried in <code>_manifest.json</code>, not in the path. Rationale: <a href="https://github.com/UrbanInstitute/nccs-contracts/blob/main/decisions/0034-ntee-resolved-crosswalk.md">ADR 0034</a>.</p>
+<br>
+<hr>
+<p><br></p>
+</section>
+</section>
+<section id="section-census-geo-resolved" class="level2">
+<h2 data-anchor-id="section-census-geo-resolved">Census-geo-resolved crosswalk (census block, ZIP code area and congressional district)</h2>
+<p>This crosswalk gives the census geography of each organization in the geocoded Unified BMF. It has one row per organization. Join it to the Unified BMF or to CORE by <code>ein</code>.</p>
+<p>For each organization it gives:</p>
+<ul>
+<li>the census block that contains its address, under the 2020 boundaries and under the 2010 boundaries</li>
+<li>the 2020 ZIP Code Tabulation Area, which is the Census Bureau’s area for a ZIP code</li>
+<li>the congressional district, for the Congress named in <code>congress_session</code></li>
+</ul>
+<p><strong>Tract, county and state come from the block code.</strong> The crosswalk does not store them. Take the first digits of the 15-digit block code:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">You need</th>
+<th style="text-align: left;">Take</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">State</td>
+<td style="text-align: left;">first 2 digits</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">County</td>
+<td style="text-align: left;">first 5 digits</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Tract</td>
+<td style="text-align: left;">first 11 digits</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Block group</td>
+<td style="text-align: left;">first 12 digits</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Not every organization has a block.</strong> An organization gets a block only when the geocoder placed its address at a street address. When the geocoder placed the address only by ZIP code, street name or city, the four geography columns are blank. About two in three organizations have a block. The <a href="https://github.com/UrbanInstitute/nccs-contracts/blob/main/governance/release-notes/bmf-2026-12.md">release note</a> gives the counts for the current build.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">File</th>
+<th style="text-align: left;">Notes</th>
+<th style="text-align: left;">Size</th>
+<th style="text-align: left;">Link</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>census_geo_resolved_crosswalk.parquet</code></td>
+<td style="text-align: left;">Parquet, recommended</td>
+<td style="text-align: left;">~134 MB</td>
+<td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/crosswalks/census-geo-resolved/latest/census_geo_resolved_crosswalk.parquet">Parquet</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>census_geo_resolved_crosswalk.csv</code></td>
+<td style="text-align: left;">CSV copy</td>
+<td style="text-align: left;">~563 MB</td>
+<td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/crosswalks/census-geo-resolved/latest/census_geo_resolved_crosswalk.csv">CSV</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>census_geo_resolved_crosswalk_data_dictionary.csv</code></td>
+<td style="text-align: left;">Column descriptions</td>
+<td style="text-align: left;">2 kb</td>
+<td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/crosswalks/census-geo-resolved/latest/census_geo_resolved_crosswalk_data_dictionary.csv">CSV</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>_manifest.json</code></td>
+<td style="text-align: left;">Build record: code version, inputs, row counts and checksums (<a href="https://github.com/UrbanInstitute/nccs-contracts/blob/main/decisions/0014-standardize-manifest-shape.md">ADR 0014</a>)</td>
+<td style="text-align: left;">2 kb</td>
+<td style="text-align: left;"><a href="https://nccsdata.s3.us-east-1.amazonaws.com/crosswalks/census-geo-resolved/latest/_manifest.json">manifest.json</a></td>
+</tr>
+</tbody>
+</table>
+<p>The links point at <code>latest/</code>, which always holds the newest build. Each build also stays in its own dated folder, <code>crosswalks/census-geo-resolved/v{YYYY_MM}/</code>, as a parquet file. Cite a dated folder when others need to reproduce your work.</p>
+<blockquote class="blockquote">
+<p><strong>Read the block codes as text.</strong> A spreadsheet turns a 15-digit code into a rounded number and drops the leading zero of states such as Alabama (<code>01</code>). The CSV is also too large for a spreadsheet. Use the parquet file where you can.</p>
+</blockquote>
+<section id="column-dictionary-1" class="level3">
+<h3 data-anchor-id="column-dictionary-1">Column dictionary</h3>
+<p>One row per organization, 15 columns.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Column</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>ein</code></td>
+<td style="text-align: left;">string</td>
+<td style="text-align: left;">EIN as <code>XX-XXXXXXX</code>. The join key.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>ein_prefixed</code></td>
+<td style="text-align: left;">string</td>
+<td style="text-align: left;">The same EIN as <code>ein-XX-XXXXXXX</code> (<a href="https://github.com/UrbanInstitute/nccs-contracts/blob/main/decisions/0036-ein-coercion-safety-additive-columns.md">ADR 0036</a>)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>EIN2</code></td>
+<td style="text-align: left;">string</td>
+<td style="text-align: left;">The same EIN as <code>EIN-XX-XXXXXXX</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>block_geoid_2020</code></td>
+<td style="text-align: left;">string</td>
+<td style="text-align: left;">15-digit census block code, 2020 boundaries. Blank unless the geocoder placed the address at a street address.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>block_geoid_2010</code></td>
+<td style="text-align: left;">string</td>
+<td style="text-align: left;">15-digit census block code, 2010 boundaries</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>zcta_2020</code></td>
+<td style="text-align: left;">string</td>
+<td style="text-align: left;">5-digit ZIP Code Tabulation Area, 2020 boundaries</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>congressional_district</code></td>
+<td style="text-align: left;">string</td>
+<td style="text-align: left;">4 digits: 2 for the state, 2 for the district</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>geo_match_addr</code></td>
+<td style="text-align: left;">string</td>
+<td style="text-align: left;">The address the geocoder matched</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>geo_addr_type</code></td>
+<td style="text-align: left;">string</td>
+<td style="text-align: left;">How precisely the geocoder placed the address. A block is given for <code>PointAddress</code>, <code>Subaddress</code>, <code>StreetAddress</code>, <code>StreetAddressExt</code> and <code>StreetInt</code>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>geo_score</code></td>
+<td style="text-align: left;">number</td>
+<td style="text-align: left;">The geocoder’s confidence in the match, 0 to 100</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>org_addr_is_po_box</code></td>
+<td style="text-align: left;">boolean</td>
+<td style="text-align: left;">TRUE when the address is a post office box, so the location is the post office and not the organization</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>tiger_year_2020</code></td>
+<td style="text-align: left;">integer</td>
+<td style="text-align: left;">Year of the Census boundary files used for the 2020 block and ZIP Code Tabulation Area</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>tiger_year_2010</code></td>
+<td style="text-align: left;">integer</td>
+<td style="text-align: left;">Year of the Census boundary files used for the 2010 block</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>congress_session</code></td>
+<td style="text-align: left;">integer</td>
+<td style="text-align: left;">The Congress the districts belong to, for example 119</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>source_vintage</code></td>
+<td style="text-align: left;">string</td>
+<td style="text-align: left;">The geocoded Unified BMF build the crosswalk was made from, as <code>YYYY_MM</code></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="access-via-s3-4" class="level3">
+<h3 data-anchor-id="access-via-s3-4">Access via S3</h3>
+<pre><code>s3://nccsdata/crosswalks/census-geo-resolved/latest/     # newest build: parquet, CSV, data dictionary, _manifest.json
+s3://nccsdata/crosswalks/census-geo-resolved/v2026_12/   # this build, kept permanently (parquet); v2026_09/ remains</code></pre>
+<p>The rule for which addresses get a block, and the reasons for it, are in <a href="https://github.com/UrbanInstitute/nccs-contracts/blob/main/decisions/0045-census-geo-resolved-crosswalk.md">ADR 0045</a>.</p>
 <br>
 <hr>
 <p><br></p>
